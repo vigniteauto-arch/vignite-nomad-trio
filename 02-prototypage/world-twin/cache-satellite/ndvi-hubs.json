@@ -1,6 +1,6 @@
 {
  "produit": "NDVI Sentinel-2 L2A (Copernicus Data Space Ecosystem, Statistical API)",
- "genere": "2026-12-03T19:13:39Z",
+ "genere": "2026-12-03T19:32:47Z",
  "intervalle": "P10D",
  "nuage_max": 0.4,
  "hubs": [
@@ -66,15 +66,59 @@
    "id": "it-puglia",
    "lon": 15.54,
    "lat": 41.48,
-   "statut": "erreur",
-   "erreur": "HTTP 500 : {\"error\":{\"status\":500,\"reason\":\"Internal Server Error\",\"message\":\"Too many execution errors. Request id=1180949776404447233\",\"code\":\"COMMON_EXCEPTION\"}}"
+   "statut": "ok",
+   "ndvi_recent": {
+    "de": "2026-10-14",
+    "a": "2026-10-24",
+    "ndvi_moyen": 0.2479
+   },
+   "ndvi_moyen_periode": 0.2257,
+   "series": [
+    {
+     "de": "2026-09-24",
+     "a": "2026-10-04",
+     "ndvi_moyen": 0.2035
+    },
+    {
+     "de": "2026-10-14",
+     "a": "2026-10-24",
+     "ndvi_moyen": 0.2479
+    }
+   ]
   },
   {
    "id": "es-extremadura",
    "lon": -6.97,
    "lat": 38.89,
-   "statut": "erreur",
-   "erreur": "HTTP 500 : {\"error\":{\"status\":500,\"reason\":\"Internal Server Error\",\"message\":\"Too many execution errors. Request id=1180949776404512769\",\"code\":\"COMMON_EXCEPTION\"}}"
+   "statut": "ok",
+   "ndvi_recent": {
+    "de": "2026-11-03",
+    "a": "2026-11-13",
+    "ndvi_moyen": 0.2518
+   },
+   "ndvi_moyen_periode": 0.2424,
+   "series": [
+    {
+     "de": "2026-09-04",
+     "a": "2026-09-14",
+     "ndvi_moyen": 0.2329
+    },
+    {
+     "de": "2026-09-14",
+     "a": "2026-09-24",
+     "ndvi_moyen": 0.2378
+    },
+    {
+     "de": "2026-10-24",
+     "a": "2026-11-03",
+     "ndvi_moyen": 0.247
+    },
+    {
+     "de": "2026-11-03",
+     "a": "2026-11-13",
+     "ndvi_moyen": 0.2518
+    }
+   ]
   },
   {
    "id": "ar-cuyo",
