@@ -2,6 +2,10 @@
 """
 World Twin - cache NDVI Sentinel-2 Copernicus pour les 7 hubs pilotes.
 
+Format conforme a la documentation officielle de la Statistical API :
+evalscript avec sortie dataMask obligatoire, parametres resx/resy,
+reponse dans data[].outputs.<nom>.bands.B0.stats.
+
 Sortie : 02-prototypage/world-twin/cache-satellite/ndvi-hubs.json
 Donnees 100 pour cent publiques (Copernicus Data Space Ecosystem).
 
@@ -37,17 +41,18 @@ HUBS = [
     {"id": "ma-atlas", "lon": -5.55, "lat": 33.89},
 ]
 
-EVALSCRIPT = """
-//VERSION=3
+EVALSCRIPT = """//VERSION=3
 function setup() {
   return {
-    input: ["B04", "B08", "dataMask"],
-    output: [{ id: "ndvi", bands: 1, type: "float32" }]
+    input: [{ bands: ["B04", "B08", "dataMask"] }],
+    output: [
+      { id: "ndvi", bands: 1, sampleType: "FLOAT32" },
+      { id: "dataMask", bands: 1 }
+    ]
   };
 }
 function evaluatePixel(samples) {
-  let ndvi = index(samples.B08, samples.B04);
-  return { ndvi: [samples.dataMask * ndvi] };
+  return { ndvi: [index(samples.B08, samples.B04)], dataMask: [samples.dataMask] };
 }
 """
 
@@ -92,27 +97,30 @@ def ndvi_hub(jeton, hub, debut, fin):
         "aggregation": {
             "timeRange": {"from": debut, "to": fin},
             "aggregationInterval": {"of": INTERVALLE},
-            "resolutions": [10],
+            "resx": 10,
+            "resy": 10,
             "evalscript": EVALSCRIPT,
         },
     }
     reponse = requests.post(
         "https://sh.dataspace.copernicus.eu/api/v1/statistics",
-        headers={"Authorization": f"Bearer {jeton}"},
+        headers={"Authorization": "Bearer " + jeton, "Content-Type": "application/json", "Accept": "application/json"},
         json=corps,
         timeout=120,
     )
-    reponse.raise_for_status()
+    if reponse.status_code != 200:
+        raise RuntimeError("HTTP " + str(reponse.status_code) + " : " + reponse.text[:250])
     donnees = reponse.json()
-    intervalles = donnees.get("timeIntervalResults") or donnees.get("statistics") or []
     series = []
-    for intervalle in intervalles:
+    for intervalle in donnees.get("data", []):
         sorties = intervalle.get("outputs", {}).get("ndvi", {})
-        moyenne = sorties.get("basicStats", {}).get("mean")
+        bandes = sorties.get("bands", {})
+        stats = (bandes.get("B0") or {}).get("stats", {})
+        moyenne = stats.get("mean")
         if moyenne is not None:
             series.append({
-                "de": intervalle.get("from", "")[:10],
-                "a": intervalle.get("to", "")[:10],
+                "de": (intervalle.get("interval", {}).get("from") or "")[:10],
+                "a": (intervalle.get("interval", {}).get("to") or "")[:10],
                 "ndvi_moyen": round(float(moyenne), 4),
             })
     return series
@@ -151,12 +159,13 @@ def main():
         except Exception as exc:  # noqa: BLE001
             entry["statut"] = "erreur"
             entry["erreur"] = str(exc)[:300]
+        print("NDVI hub " + h["id"] + " : " + entry["statut"], flush=True)
         out["hubs"].append(entry)
     os.makedirs(OUT_DIR, exist_ok=True)
     chemin = os.path.join(OUT_DIR, "ndvi-hubs.json")
     with open(chemin, "w", encoding="utf-8") as fd:
         json.dump(out, fd, ensure_ascii=False, indent=1)
-    print(f"ecrit : {chemin}")
+    print("ecrit : " + chemin, flush=True)
 
 
 if __name__ == "__main__":
