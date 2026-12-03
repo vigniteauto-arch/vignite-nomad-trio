@@ -5,10 +5,8 @@ World Twin - cache satellites GEDI L4A et SMAP L4 pour les 7 hubs pilotes.
 Sans earthaccess : recherche via CMR (Common Metadata Repository) puis
 telechargement direct avec le jeton Earthdata en en-tete Authorization Bearer.
 
-GEDI L4A V3 : le drapeau qualite s'appelle l4a_quality_flag_rel3 dans la
-version 3 (l'ancien nom l4_quality_flag n'existe plus).
-
-SMAP L4 : les coordonnees sont decouvertes dynamiquement dans le fichier HDF5.
+GEDI : recherche sur toute l'archive (la biomasse ne se perime pas), filtrage
+par paliers degressifs avec diagnostics complets.
 
 Sortie : 02-prototypage/world-twin/cache-satellite/gedi-hubs.json et smap-hubs.json
 Donnees 100 pour cent publiques (NASA), aucune donnee proprietaire.
@@ -30,9 +28,7 @@ import requests
 
 OUT_DIR = "02-prototypage/world-twin/cache-satellite"
 RAYON_KM = 25.0
-GEDI_SENS_MIN = 0.95
-GEDI_MAX_GRANULES = 6
-GEDI_N_JOURS = 540
+GEDI_MAX_GRANULES = 5
 SMAP_N_JOURS = 3
 CMR_URL = "https://cmr.earthdata.nasa.gov/search/granules.json"
 
@@ -94,28 +90,25 @@ def gedi(session):
         "produit": "GEDI L4A AGB Density V3 (GEDI04_A, NASA GEDI - ORNL DAAC)",
         "genere": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "rayon_km": RAYON_KM,
-        "sensibilite_min": GEDI_SENS_MIN,
         "unite_agbd": "Mg/ha (tonnes de biomasse aeriennes par hectare)",
         "hubs": [],
     }
     tmp = "gedi_tmp"
     os.makedirs(tmp, exist_ok=True)
-    debut = (NOW - dt.timedelta(days=GEDI_N_JOURS)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    fin = NOW.strftime("%Y-%m-%dT%H:%M:%SZ")
     for h in HUBS:
         entry = {"id": h["id"], "lon": h["lon"], "lat": h["lat"]}
         try:
-            print("GEDI hub " + h["id"] + " : recherche des orbites", flush=True)
+            print("GEDI hub " + h["id"] + " : recherche des orbites (archive complete)", flush=True)
             granules = chercher_granules(session, {
                 "short_name": "GEDI_L4A_AGB_Density_V3_2508",
                 "point": str(h["lon"]) + "," + str(h["lat"]),
-                "temporal": debut + "," + fin,
-                "page_size": 20,
+                "page_size": 25,
                 "sort_key": "-start_date",
             })
             empreintes = []
             utilisees = 0
             telecharges = 0
+            diagnostique = {"sens_min": None, "sens_max": None, "sens_median": None, "part_deg0": None, "part_qf1": None}
             entry["granules_trouves"] = len(granules)
             for granule in granules:
                 if utilisees >= GEDI_MAX_GRANULES:
@@ -151,22 +144,33 @@ def gedi(session):
                                 if nom_qf in cles:
                                     qf = f[beam][nom_qf][:]
                                     break
-                            if "degrade_flag" in cles:
-                                deg = f[beam]["degrade_flag"][:]
-                            else:
-                                deg = np.zeros(len(agbd), dtype=bool)
+                            deg = f[beam]["degrade_flag"][:] if "degrade_flag" in cles else np.zeros(len(agbd), dtype=bool)
                             dans_rayon = (agbd > -9998) & (distance_km(lon, lat, h) <= RAYON_KM)
                             if not dans_rayon.any():
                                 continue
-                            entry["empreintes_rayon"] = entry.get("empreintes_rayon", 0) + int(dans_rayon.sum())
-                            masque = dans_rayon & (sens >= GEDI_SENS_MIN) & (deg == 0)
+                            sens_r = sens[dans_rayon]
+                            diagnostique["sens_min"] = round(float(np.min(sens_r)), 3)
+                            diagnostique["sens_max"] = round(float(np.max(sens_r)), 3)
+                            diagnostique["sens_median"] = round(float(np.median(sens_r)), 3)
+                            diagnostique["part_deg0"] = round(float((deg[dans_rayon] == 0).mean()), 3)
                             if qf is not None:
-                                masque = masque & (qf == 1)
-                            if not masque.any():
-                                masque_relaxe = dans_rayon & (sens >= 0.90) & (deg == 0)
-                                if masque_relaxe.any():
-                                    masque = masque_relaxe
-                                    entry["qualite"] = "relaxee (sensibilite >= 0.90, sans filtre drapeau qualite)"
+                                diagnostique["part_qf1"] = round(float((qf[dans_rayon] == 1).mean()), 3)
+                            # paliers degressifs : on prend le premier qui donne au moins 10 empreintes
+                            paliers = [
+                                ("strict : sensibilite >= 0.95, non degrade, drapeau qualite", dans_rayon & (sens >= 0.95) & (deg == 0) & ((qf == 1) if qf is not None else True)),
+                                ("sensibilite >= 0.90, non degrade", dans_rayon & (sens >= 0.90) & (deg == 0)),
+                                ("drapeau qualite uniquement", (dans_rayon & (qf == 1)) if qf is not None else dans_rayon),
+                                ("rayon sans filtre", dans_rayon),
+                            ]
+                            masque = None
+                            for nom_palier, masque_palier in paliers:
+                                if masque_palier.sum() >= 10:
+                                    masque = masque_palier
+                                    if nom_palier != paliers[0][0]:
+                                        entry["qualite"] = nom_palier
+                                    break
+                            if masque is None:
+                                continue
                             for la, lo, ag in zip(lat[masque], lon[masque], agbd[masque]):
                                 empreintes.append({
                                     "date": date_granule,
@@ -178,6 +182,7 @@ def gedi(session):
                     if os.path.exists(chemin):
                         os.remove(chemin)
             entry["granules_telecharges"] = telecharges
+            entry["diagnostic"] = {k: v for k, v in diagnostique.items() if v is not None}
             empreintes.sort(key=lambda e: e["date"], reverse=True)
             empreintes = empreintes[:60]
             if empreintes:
@@ -190,7 +195,7 @@ def gedi(session):
                 entry["dates"] = [empreintes[-1]["date"], empreintes[0]["date"]]
                 entry["empreintes"] = empreintes
             else:
-                entry["statut"] = "aucune empreinte de qualite dans le rayon sur les orbites recentes"
+                entry["statut"] = "aucune empreinte dans le rayon"
         except Exception as exc:  # noqa: BLE001
             entry["statut"] = "erreur"
             entry["erreur"] = str(exc)[:300]
