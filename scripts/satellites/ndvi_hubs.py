@@ -97,8 +97,8 @@ def ndvi_hub(jeton, hub, debut, fin):
         "aggregation": {
             "timeRange": {"from": debut, "to": fin},
             "aggregationInterval": {"of": INTERVALLE},
-            "resx": 10,
-            "resy": 10,
+            "width": 100,
+            "height": 100,
             "evalscript": EVALSCRIPT,
         },
     }
