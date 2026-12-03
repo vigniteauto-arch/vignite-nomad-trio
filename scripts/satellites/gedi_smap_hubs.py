@@ -115,6 +115,8 @@ def gedi(session):
             })
             empreintes = []
             utilisees = 0
+            telecharges = 0
+            entry["granules_trouves"] = len(granules)
             for granule in granules:
                 if utilisees >= GEDI_MAX_GRANULES:
                     break
@@ -128,6 +130,7 @@ def gedi(session):
                 except Exception as exc:  # noqa: BLE001
                     print("GEDI hub " + h["id"] + " : telechargement refuse (" + str(exc)[:120] + ")", flush=True)
                     continue
+                telecharges += 1
                 utilisees += 1
                 date_granule = (granule.get("time_start") or "")[:10]
                 try:
@@ -152,16 +155,18 @@ def gedi(session):
                                 deg = f[beam]["degrade_flag"][:]
                             else:
                                 deg = np.zeros(len(agbd), dtype=bool)
-                            masque = (
-                                (agbd > -9998)
-                                & (sens >= GEDI_SENS_MIN)
-                                & (deg == 0)
-                                & (distance_km(lon, lat, h) <= RAYON_KM)
-                            )
+                            dans_rayon = (agbd > -9998) & (distance_km(lon, lat, h) <= RAYON_KM)
+                            if not dans_rayon.any():
+                                continue
+                            entry["empreintes_rayon"] = entry.get("empreintes_rayon", 0) + int(dans_rayon.sum())
+                            masque = dans_rayon & (sens >= GEDI_SENS_MIN) & (deg == 0)
                             if qf is not None:
                                 masque = masque & (qf == 1)
                             if not masque.any():
-                                continue
+                                masque_relaxe = dans_rayon & (sens >= 0.90) & (deg == 0)
+                                if masque_relaxe.any():
+                                    masque = masque_relaxe
+                                    entry["qualite"] = "relaxee (sensibilite >= 0.90, sans filtre drapeau qualite)"
                             for la, lo, ag in zip(lat[masque], lon[masque], agbd[masque]):
                                 empreintes.append({
                                     "date": date_granule,
@@ -172,6 +177,7 @@ def gedi(session):
                 finally:
                     if os.path.exists(chemin):
                         os.remove(chemin)
+            entry["granules_telecharges"] = telecharges
             empreintes.sort(key=lambda e: e["date"], reverse=True)
             empreintes = empreintes[:60]
             if empreintes:
