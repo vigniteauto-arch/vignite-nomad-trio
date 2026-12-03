@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-03",
+  "etiquette": "SYNTHETIQUE",
+  "objet": "Pixels candidats Chili - lot cl - extension LatAm du World Twin sols et satellites",
+  "pixels": [
+    {"id": "cl-centro-sur", "region": "La Araucania", "pays": "Chili", "lat": -38.2, "lon": -72.5, "note": "Pixel candidat centre-sud, zone forestiere et cerealiere"},
+    {"id": "cl-norte-chico", "region": "Coquimbo", "pays": "Chili", "lat": -29.9, "lon": -71.3, "note": "Pixel candidat nord-chico, zone aride et viticole"}
+  ]
+}

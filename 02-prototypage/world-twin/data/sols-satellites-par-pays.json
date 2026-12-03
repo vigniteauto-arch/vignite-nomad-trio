@@ -1,0 +1,1771 @@
+{
+  "date_maj": "2026-12-03",
+  "etiquettes": [
+    "SYNTHETIQUE",
+    "WORLD_TWIN",
+    "SOLS_SATELLITES"
+  ],
+  "sources": [
+    "SoilGrids 2.0 / ISRIC",
+    "NASA GEDI L4B (DOI 10.3334/ORNLDAAC/2299)",
+    "NASA/JPL EMIT L2B 60 m v1.8",
+    "NASA FIRMS",
+    "Natural Earth 110m"
+  ],
+  "hubs_pilotes": [
+    {
+      "id": "fr-rhone",
+      "pays": "France",
+      "region": "Vallée du Rhône - pilote v0 (Rhône, Camargue, Sud-Ouest, Périgord)",
+      "gps": [
+        44.23,
+        4.81
+      ],
+      "trios": 1,
+      "triolabel": "FR-HUB-01-TRIO-1",
+      "dispo": "99,4 %",
+      "bio": [
+        [
+          "sarments-vigne",
+          "1-4",
+          [
+            [
+              1,
+              4
+            ]
+          ]
+        ],
+        [
+          "marc-raisin",
+          "9-11",
+          [
+            [
+              9,
+              11
+            ]
+          ]
+        ],
+        [
+          "mais-rdm (rafles)",
+          "10-12",
+          [
+            [
+              10,
+              12
+            ]
+          ]
+        ],
+        [
+          "paille-riz",
+          "10-12",
+          [
+            [
+              10,
+              12
+            ]
+          ]
+        ],
+        [
+          "coques-noix",
+          "10-2",
+          [
+            [
+              10,
+              2
+            ]
+          ]
+        ]
+      ],
+      "firms": {
+        "bassin": "vallée-du-rhone + camargue + périgord + sud-ouest",
+        "det": "285 / 1 893 / 59 / 922",
+        "frp": "1 570 + 19 640 + 220 + 12 668 MW",
+        "mois": "oct 17 %, août 17 %, avr 13 % (Rhône) ; juil-août dominants ailleurs"
+      },
+      "reg": {
+        "statut": "Interdit (dérogation préfectorale possible)",
+        "cadre": "Art. L.541-21-1 code de l'environnement - amende 750 EUR ; sanctions doublées (loi industrie verte 2023)",
+        "verif": "DONNÉES RÉELLES"
+      },
+      "soil": {
+        "point": "4,83 / 44,06",
+        "ph": "7,7",
+        "soc": "44,6",
+        "azote": "2,29",
+        "argile": "21,8",
+        "limon": "36,7",
+        "sable": "41,6",
+        "cec": "24,7",
+        "densite": "1,33",
+        "cailloux": "14,1"
+      },
+      "gedi": {
+        "lon": "4.83",
+        "lat": "44.06",
+        "mu_centre": "55.8",
+        "mu_mediane": "52.2",
+        "mu_moyenne": "52.8",
+        "pixels": "25",
+        "fenetre_km": "2.0"
+      },
+      "emit": {
+        "pixels": null,
+        "note": "Bassin couvert L3 ASA (calcaire dominant) ; scène Périgord rattachée au sud-ouest, repli documenté."
+      }
+    },
+    {
+      "id": "ch-leman",
+      "pays": "Suisse",
+      "region": "Lavaux-Léman (Carré d'Or)",
+      "gps": [
+        46.49,
+        6.73
+      ],
+      "trios": 1,
+      "triolabel": "CH-HUB-TRIO-1",
+      "dispo": "99,3 %",
+      "bio": [
+        [
+          "sarments-vigne",
+          "1-3",
+          [
+            [
+              1,
+              3
+            ]
+          ]
+        ],
+        [
+          "marc-raisin",
+          "10-11",
+          [
+            [
+              10,
+              11
+            ]
+          ]
+        ]
+      ],
+      "firms": {
+        "bassin": "suisse-leman",
+        "det": "56 (53 sources fixes exclues)",
+        "frp": "122 MW",
+        "mois": "août 48 %, avr 16 %, mai 16 % - brûlage faible : interdit ET sous-détecté"
+      },
+      "reg": null,
+      "soil": {
+        "point": "6,50 / 46,52",
+        "ph": "6,5",
+        "soc": "85,0",
+        "azote": "7,3",
+        "argile": "26,0",
+        "limon": "35,6",
+        "sable": "38,5",
+        "cec": "35,0",
+        "densite": "1,26",
+        "cailloux": "6,3"
+      },
+      "gedi": {
+        "lon": "6.50",
+        "lat": "46.52",
+        "mu_centre": "163.9",
+        "mu_mediane": "118.6",
+        "mu_moyenne": "122.3",
+        "pixels": "25",
+        "fenetre_km": "2.0"
+      },
+      "emit": {
+        "pixels": 470,
+        "groupe": "Calcite 100 %",
+        "note": "Scène L2B 60 m rattachée v1.8."
+      }
+    },
+    {
+      "id": "it-puglia",
+      "pays": "Italie",
+      "region": "Puglia-Tavoliere (Foggia)",
+      "gps": [
+        41.46,
+        15.54
+      ],
+      "trios": 1,
+      "triolabel": "IT-HUB-TRIO-1",
+      "dispo": "99,3 %",
+      "bio": [
+        [
+          "grignons-olive",
+          "11-1",
+          [
+            [
+              11,
+              1
+            ]
+          ]
+        ],
+        [
+          "sarments-vigne",
+          "2-3",
+          [
+            [
+              2,
+              3
+            ]
+          ]
+        ]
+      ],
+      "firms": null,
+      "reg": {
+        "statut": "Encadré, autorisation régionale",
+        "cadre": "D.Lgs 152/2006 art. 185 + LR Puglia 38/2016 ; interdiction absolue en zones à risque",
+        "verif": "DONNÉES RÉELLES"
+      },
+      "soil": {
+        "point": "17,30 / 40,90",
+        "ph": "7,4",
+        "soc": "44,8",
+        "azote": "3,14",
+        "argile": "34,3",
+        "limon": "43,9",
+        "sable": "21,8",
+        "cec": "24,6",
+        "densite": "1,29",
+        "cailloux": "9,8"
+      },
+      "gedi": {
+        "lon": "17.30",
+        "lat": "40.90",
+        "mu_centre": "",
+        "mu_mediane": "24.8",
+        "mu_moyenne": "19.6",
+        "pixels": "26",
+        "fenetre_km": "16.0"
+      },
+      "emit": {
+        "pixels": 703850,
+        "groupe": "Groupe spectral 2, 45 % identifiés",
+        "note": "Scène L2B 60 m rattachée v1.8."
+      }
+    },
+    {
+      "id": "es-extremadura",
+      "pays": "Espagne",
+      "region": "Estrémadure (Badajoz)",
+      "gps": [
+        38.88,
+        -6.97
+      ],
+      "trios": 1,
+      "triolabel": "ES-HUB-TRIO-1",
+      "dispo": "99,3 %",
+      "bio": [
+        [
+          "grignons-olive",
+          "11-2",
+          [
+            [
+              11,
+              2
+            ]
+          ]
+        ],
+        [
+          "sarments-vigne",
+          "3-4",
+          [
+            [
+              3,
+              4
+            ]
+          ]
+        ]
+      ],
+      "firms": null,
+      "reg": {
+        "statut": "Interdit par principe, exceptions annuelles",
+        "cadre": "Ley 7/2022 art. 27.3 - ordres annuels selon danger d'incendie (DOE)",
+        "verif": "DONNÉES RÉELLES"
+      },
+      "soil": {
+        "point": "-6,90 / 38,87",
+        "ph": "6,6",
+        "soc": "29,9",
+        "azote": "2,58",
+        "argile": "20,1",
+        "limon": "29,9",
+        "sable": "50,0",
+        "cec": "17,6",
+        "densite": "1,39",
+        "cailloux": "15,1"
+      },
+      "gedi": {
+        "lon": "-6.90",
+        "lat": "38.87",
+        "mu_centre": "6.6",
+        "mu_mediane": "11.5",
+        "mu_moyenne": "15.5",
+        "pixels": "25",
+        "fenetre_km": "2.0"
+      },
+      "emit": {
+        "pixels": null,
+        "note": "Sud-ouest : deux scènes L2B rattachées v1.8, calcaires dominants L3."
+      }
+    },
+    {
+      "id": "ar-cuyo",
+      "pays": "Argentine",
+      "region": "Cuyo-Mendoza - LatAm, hémisphère Sud",
+      "gps": [
+        -32.89,
+        -68.84
+      ],
+      "trios": 1,
+      "triolabel": "AR-HUB-CUYO-TRIO-1",
+      "dispo": "100,0 %",
+      "bio": [
+        [
+          "restos-poda (taille d'hiver austral)",
+          "6-8",
+          [
+            [
+              6,
+              8
+            ]
+          ]
+        ]
+      ],
+      "firms": null,
+      "reg": {
+        "statut": "Autorisation obligatoire",
+        "cadre": "Ley nationale 26.562 - amendes provinciales sévères à Mendoza (jusqu'à 58 M de pesos)",
+        "verif": "DONNÉES RÉELLES"
+      },
+      "soil": {
+        "point": "-68,58 / -33,03",
+        "ph": "7,9",
+        "soc": "12,1",
+        "azote": "1,37",
+        "argile": "18,7",
+        "limon": "34,8",
+        "sable": "46,5",
+        "cec": "17,4",
+        "densite": "1,36",
+        "cailloux": "10,2"
+      },
+      "gedi": {
+        "lon": "-68.58",
+        "lat": "-33.03",
+        "mu_centre": "2.9",
+        "mu_mediane": "2.4",
+        "mu_moyenne": "4.9",
+        "pixels": "25",
+        "fenetre_km": "2.0"
+      },
+      "emit": {
+        "pixels": 1457700,
+        "groupe": "Groupe spectral 1, 51,6 % identifiés ; Nanohematite 81,1 %",
+        "altitude": "487-677 m",
+        "note": "Cartouche du dépôt public, lecture fine 60 m."
+      }
+    },
+    {
+      "id": "ar-misiones",
+      "pays": "Argentine",
+      "region": "Misiones",
+      "gps": [
+        -27.37,
+        -55.9
+      ],
+      "trios": 1,
+      "triolabel": "AR-HUB-MISIONES-TRIO-1",
+      "dispo": "100,0 %",
+      "bio": [
+        [
+          "yerba-mate (zafra)",
+          "4-6 & 9-11",
+          [
+            [
+              4,
+              6
+            ],
+            [
+              9,
+              11
+            ]
+          ]
+        ]
+      ],
+      "firms": {
+        "bassin": "argentine-misiones",
+        "det": "11 958",
+        "frp": "89 295 MW",
+        "mois": "août 24 %, juil 14 %, fév 11 % ; fenêtre yerba ALIGNÉE (35,1 %)"
+      },
+      "reg": null,
+      "soil": {
+        "point": "-54,58 / -26,78",
+        "ph": "5,2",
+        "soc": "52,8",
+        "azote": "3,90",
+        "argile": "57,3",
+        "limon": "24,8",
+        "sable": "17,9",
+        "cec": "19,5",
+        "densite": "1,06",
+        "cailloux": "7,6"
+      },
+      "gedi": {
+        "lon": "-54.58",
+        "lat": "-26.78",
+        "mu_centre": "",
+        "mu_mediane": "74.0",
+        "mu_moyenne": "78.2",
+        "pixels": "11",
+        "fenetre_km": "2.0"
+      },
+      "emit": {
+        "pixels": 60215,
+        "note": "Scène L2B rattachée v1.8."
+      }
+    },
+    {
+      "id": "ma-atlas",
+      "pays": "Maroc",
+      "region": "Al-Atlas (Meknès) - premier bassin oléicole du royaume",
+      "gps": [
+        33.89,
+        -5.55
+      ],
+      "trios": 3,
+      "triolabel": "MA-HUB-TRIO-1",
+      "dispo": "99,3 %",
+      "bio": [
+        [
+          "grignons-olive",
+          "12-2",
+          [
+            [
+              12,
+              2
+            ]
+          ]
+        ]
+      ],
+      "firms": {
+        "bassin": "maroc-atlas",
+        "det": "831",
+        "frp": "18 485 MW",
+        "mois": "août 28 %, juil 15 %, oct 10 % - fenêtre grignons ALIGNÉE (10,3 %)"
+      },
+      "reg": {
+        "statut": "Encadré (déchets)",
+        "cadre": "Loi 28-00 - cadre spécifique du brûlage agricole à sourcer (Haut-Commissariat eaux et forêts)",
+        "verif": "DONNÉES RÉELLES (brûlage spécifique : à sourcer)"
+      },
+      "soil": {
+        "point": "-5,554 / 33,893",
+        "ph": "7,7",
+        "soc": "23,0",
+        "azote": "2,47",
+        "argile": "36,1",
+        "limon": "34,7",
+        "sable": "29,2",
+        "cec": "19,4",
+        "densite": "1,41",
+        "cailloux": "13,1"
+      },
+      "gedi": {
+        "lon": "-5.554",
+        "lat": "33.893",
+        "mu_centre": "8.7",
+        "mu_mediane": "4.7",
+        "mu_moyenne": "7.3",
+        "pixels": "25",
+        "fenetre_km": "2.0"
+      },
+      "emit": {
+        "pixels": 1334755,
+        "groupe": "52,3 % identifiés ; Nanohematite 63,5 % ; Goethite_Thin_Film 12,2 % ; Cummingtonite 0,9 %",
+        "altitude": "76-1 443 m",
+        "note": "Cartouche du dépôt public, lecture fine 60 m."
+      }
+    }
+  ],
+  "agregats_pays": [
+    {
+      "iso": "FR",
+      "nom_fr": "France",
+      "hubs": 6,
+      "trios": 11,
+      "besoin_t_an": 6402,
+      "capacite_t_an": 125420,
+      "pilotes": [
+        "fr-rhone"
+      ]
+    },
+    {
+      "iso": "AF",
+      "nom_fr": "Afghanistan",
+      "hubs": 2,
+      "trios": 4,
+      "besoin_t_an": 2328,
+      "capacite_t_an": 67320,
+      "pilotes": []
+    },
+    {
+      "iso": "ZA",
+      "nom_fr": "Afrique du Sud",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 110630,
+      "pilotes": []
+    },
+    {
+      "iso": "DZ",
+      "nom_fr": "Algérie",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 80600,
+      "pilotes": []
+    },
+    {
+      "iso": "DE",
+      "nom_fr": "Allemagne",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 514350,
+      "pilotes": []
+    },
+    {
+      "iso": "AO",
+      "nom_fr": "Angola",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 62670,
+      "pilotes": []
+    },
+    {
+      "iso": "SA",
+      "nom_fr": "Arabie Saoudite",
+      "hubs": 3,
+      "trios": 4,
+      "besoin_t_an": 2328,
+      "capacite_t_an": 201490,
+      "pilotes": []
+    },
+    {
+      "iso": "AR",
+      "nom_fr": "Argentine",
+      "hubs": 4,
+      "trios": 14,
+      "besoin_t_an": 8148,
+      "capacite_t_an": 74860,
+      "pilotes": []
+    },
+    {
+      "iso": "AU",
+      "nom_fr": "Australie",
+      "hubs": 7,
+      "trios": 18,
+      "besoin_t_an": 10476,
+      "capacite_t_an": 45150,
+      "pilotes": []
+    },
+    {
+      "iso": "AT",
+      "nom_fr": "Autriche",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 19160,
+      "pilotes": []
+    },
+    {
+      "iso": "AZ",
+      "nom_fr": "Azerbaïdjan",
+      "hubs": 1,
+      "trios": 3,
+      "besoin_t_an": 1746,
+      "capacite_t_an": 16670,
+      "pilotes": []
+    },
+    {
+      "iso": "BD",
+      "nom_fr": "Bangladesh",
+      "hubs": 1,
+      "trios": 4,
+      "besoin_t_an": 2328,
+      "capacite_t_an": 291650,
+      "pilotes": []
+    },
+    {
+      "iso": "BE",
+      "nom_fr": "Belgique",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 19270,
+      "pilotes": []
+    },
+    {
+      "iso": "BZ",
+      "nom_fr": "Belize",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 760,
+      "pilotes": []
+    },
+    {
+      "iso": "BJ",
+      "nom_fr": "Bénin",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 28080,
+      "pilotes": []
+    },
+    {
+      "iso": "BY",
+      "nom_fr": "Biélorussie",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 22140,
+      "pilotes": []
+    },
+    {
+      "iso": "BO",
+      "nom_fr": "Bolivie",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 21520,
+      "pilotes": []
+    },
+    {
+      "iso": "BW",
+      "nom_fr": "Botswana",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 4510,
+      "pilotes": []
+    },
+    {
+      "iso": "BR",
+      "nom_fr": "Brésil",
+      "hubs": 6,
+      "trios": 20,
+      "besoin_t_an": 11640,
+      "capacite_t_an": 722560,
+      "pilotes": []
+    },
+    {
+      "iso": "BG",
+      "nom_fr": "Bulgarie",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 12350,
+      "pilotes": []
+    },
+    {
+      "iso": "BF",
+      "nom_fr": "Burkina Faso",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 49280,
+      "pilotes": []
+    },
+    {
+      "iso": "BI",
+      "nom_fr": "Burundi",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 26710,
+      "pilotes": []
+    },
+    {
+      "iso": "KH",
+      "nom_fr": "Cambodge",
+      "hubs": 1,
+      "trios": 3,
+      "besoin_t_an": 1746,
+      "capacite_t_an": 33180,
+      "pilotes": []
+    },
+    {
+      "iso": "CM",
+      "nom_fr": "Cameroun",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 54200,
+      "pilotes": []
+    },
+    {
+      "iso": "CA",
+      "nom_fr": "Canada",
+      "hubs": 2,
+      "trios": 3,
+      "besoin_t_an": 1746,
+      "capacite_t_an": 63150,
+      "pilotes": []
+    },
+    {
+      "iso": "CL",
+      "nom_fr": "Chili",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 44540,
+      "pilotes": []
+    },
+    {
+      "iso": "CN",
+      "nom_fr": "Chine",
+      "hubs": 7,
+      "trios": 24,
+      "besoin_t_an": 13968,
+      "capacite_t_an": 16656090,
+      "pilotes": []
+    },
+    {
+      "iso": "CY",
+      "nom_fr": "Chypre",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 2130,
+      "pilotes": []
+    },
+    {
+      "iso": "CO",
+      "nom_fr": "Colombie",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 87600,
+      "pilotes": []
+    },
+    {
+      "iso": "CG",
+      "nom_fr": "Congo",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 11160,
+      "pilotes": []
+    },
+    {
+      "iso": "KR",
+      "nom_fr": "Corée du Sud",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 795070,
+      "pilotes": []
+    },
+    {
+      "iso": "CR",
+      "nom_fr": "Costa Rica",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 10780,
+      "pilotes": []
+    },
+    {
+      "iso": "CI",
+      "nom_fr": "Côte d'Ivoire",
+      "hubs": 3,
+      "trios": 9,
+      "besoin_t_an": 5238,
+      "capacite_t_an": 57180,
+      "pilotes": []
+    },
+    {
+      "iso": "CU",
+      "nom_fr": "Cuba",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 18390,
+      "pilotes": []
+    },
+    {
+      "iso": "DK",
+      "nom_fr": "Danemark",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 11150,
+      "pilotes": []
+    },
+    {
+      "iso": "EG",
+      "nom_fr": "Égypte",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 312970,
+      "pilotes": []
+    },
+    {
+      "iso": "SV",
+      "nom_fr": "El Salvador",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 13370,
+      "pilotes": []
+    },
+    {
+      "iso": "AE",
+      "nom_fr": "Émirats arabes unis",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 16830,
+      "pilotes": []
+    },
+    {
+      "iso": "EC",
+      "nom_fr": "Équateur",
+      "hubs": 1,
+      "trios": 4,
+      "besoin_t_an": 2328,
+      "capacite_t_an": 32750,
+      "pilotes": []
+    },
+    {
+      "iso": "ES",
+      "nom_fr": "Espagne",
+      "hubs": 4,
+      "trios": 10,
+      "besoin_t_an": 5820,
+      "capacite_t_an": 78870,
+      "pilotes": []
+    },
+    {
+      "iso": "EE",
+      "nom_fr": "Estonie",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 5590,
+      "pilotes": []
+    },
+    {
+      "iso": "US",
+      "nom_fr": "États-Unis",
+      "hubs": 5,
+      "trios": 15,
+      "besoin_t_an": 8730,
+      "capacite_t_an": 1248770,
+      "pilotes": []
+    },
+    {
+      "iso": "ET",
+      "nom_fr": "Éthiopie",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 304640,
+      "pilotes": []
+    },
+    {
+      "iso": "FI",
+      "nom_fr": "Finlande",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 17150,
+      "pilotes": []
+    },
+    {
+      "iso": "GA",
+      "nom_fr": "Gabon",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 4830,
+      "pilotes": []
+    },
+    {
+      "iso": "GM",
+      "nom_fr": "Gambie",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 4960,
+      "pilotes": []
+    },
+    {
+      "iso": "GE",
+      "nom_fr": "Géorgie",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 6260,
+      "pilotes": []
+    },
+    {
+      "iso": "GH",
+      "nom_fr": "Ghana",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 100290,
+      "pilotes": []
+    },
+    {
+      "iso": "GR",
+      "nom_fr": "Grèce",
+      "hubs": 2,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 16840,
+      "pilotes": []
+    },
+    {
+      "iso": "GT",
+      "nom_fr": "Guatemala",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 48190,
+      "pilotes": []
+    },
+    {
+      "iso": "GN",
+      "nom_fr": "Guinée",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 33430,
+      "pilotes": []
+    },
+    {
+      "iso": "GW",
+      "nom_fr": "Guinée-Bissau",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 6030,
+      "pilotes": []
+    },
+    {
+      "iso": "GY",
+      "nom_fr": "Guyana",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 1990,
+      "pilotes": []
+    },
+    {
+      "iso": "HT",
+      "nom_fr": "Haïti",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 20250,
+      "pilotes": []
+    },
+    {
+      "iso": "HN",
+      "nom_fr": "Honduras",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 23570,
+      "pilotes": []
+    },
+    {
+      "iso": "HU",
+      "nom_fr": "Hongrie",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 17430,
+      "pilotes": []
+    },
+    {
+      "iso": "IN",
+      "nom_fr": "Inde",
+      "hubs": 4,
+      "trios": 14,
+      "besoin_t_an": 8148,
+      "capacite_t_an": 3573590,
+      "pilotes": []
+    },
+    {
+      "iso": "ID",
+      "nom_fr": "Indonésie",
+      "hubs": 4,
+      "trios": 15,
+      "besoin_t_an": 8730,
+      "capacite_t_an": 456300,
+      "pilotes": []
+    },
+    {
+      "iso": "IQ",
+      "nom_fr": "Irak",
+      "hubs": 2,
+      "trios": 5,
+      "besoin_t_an": 2910,
+      "capacite_t_an": 71370,
+      "pilotes": []
+    },
+    {
+      "iso": "IR",
+      "nom_fr": "Iran",
+      "hubs": 4,
+      "trios": 10,
+      "besoin_t_an": 5820,
+      "capacite_t_an": 580340,
+      "pilotes": []
+    },
+    {
+      "iso": "IE",
+      "nom_fr": "Irlande",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 8420,
+      "pilotes": []
+    },
+    {
+      "iso": "IL",
+      "nom_fr": "Israël",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 14640,
+      "pilotes": []
+    },
+    {
+      "iso": "IT",
+      "nom_fr": "Italie",
+      "hubs": 4,
+      "trios": 8,
+      "besoin_t_an": 4656,
+      "capacite_t_an": 103230,
+      "pilotes": []
+    },
+    {
+      "iso": "JM",
+      "nom_fr": "Jamaïque",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 4890,
+      "pilotes": []
+    },
+    {
+      "iso": "JP",
+      "nom_fr": "Japon",
+      "hubs": 2,
+      "trios": 5,
+      "besoin_t_an": 2910,
+      "capacite_t_an": 1064200,
+      "pilotes": []
+    },
+    {
+      "iso": "JO",
+      "nom_fr": "Jordanie",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 18440,
+      "pilotes": []
+    },
+    {
+      "iso": "KZ",
+      "nom_fr": "Kazakhstan",
+      "hubs": 3,
+      "trios": 9,
+      "besoin_t_an": 5238,
+      "capacite_t_an": 32340,
+      "pilotes": []
+    },
+    {
+      "iso": "KE",
+      "nom_fr": "Kenya",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 108950,
+      "pilotes": []
+    },
+    {
+      "iso": "KG",
+      "nom_fr": "Kirghizistan",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 11210,
+      "pilotes": []
+    },
+    {
+      "iso": "KW",
+      "nom_fr": "Koweït",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 7670,
+      "pilotes": []
+    },
+    {
+      "iso": "LA",
+      "nom_fr": "Laos",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 16810,
+      "pilotes": []
+    },
+    {
+      "iso": "LV",
+      "nom_fr": "Lettonie",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 6780,
+      "pilotes": []
+    },
+    {
+      "iso": "LB",
+      "nom_fr": "Liban",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 9170,
+      "pilotes": []
+    },
+    {
+      "iso": "LR",
+      "nom_fr": "Liberia",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 18070,
+      "pilotes": []
+    },
+    {
+      "iso": "LY",
+      "nom_fr": "Libye",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 12480,
+      "pilotes": []
+    },
+    {
+      "iso": "LT",
+      "nom_fr": "Lituanie",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 6310,
+      "pilotes": []
+    },
+    {
+      "iso": "MG",
+      "nom_fr": "Madagascar",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 63070,
+      "pilotes": []
+    },
+    {
+      "iso": "MY",
+      "nom_fr": "Malaisie",
+      "hubs": 3,
+      "trios": 11,
+      "besoin_t_an": 6402,
+      "capacite_t_an": 57450,
+      "pilotes": []
+    },
+    {
+      "iso": "MW",
+      "nom_fr": "Malawi",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 38730,
+      "pilotes": []
+    },
+    {
+      "iso": "ML",
+      "nom_fr": "Mali",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 42750,
+      "pilotes": []
+    },
+    {
+      "iso": "MA",
+      "nom_fr": "Maroc",
+      "hubs": 2,
+      "trios": 6,
+      "besoin_t_an": 3492,
+      "capacite_t_an": 65120,
+      "pilotes": [
+        "ma-atlas"
+      ]
+    },
+    {
+      "iso": "MR",
+      "nom_fr": "Mauritanie",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 9990,
+      "pilotes": []
+    },
+    {
+      "iso": "MX",
+      "nom_fr": "Mexique",
+      "hubs": 4,
+      "trios": 10,
+      "besoin_t_an": 5820,
+      "capacite_t_an": 270640,
+      "pilotes": []
+    },
+    {
+      "iso": "MD",
+      "nom_fr": "Moldavie",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 5240,
+      "pilotes": []
+    },
+    {
+      "iso": "MZ",
+      "nom_fr": "Mozambique",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 67310,
+      "pilotes": []
+    },
+    {
+      "iso": "MM",
+      "nom_fr": "Myanmar",
+      "hubs": 2,
+      "trios": 6,
+      "besoin_t_an": 3492,
+      "capacite_t_an": 117940,
+      "pilotes": []
+    },
+    {
+      "iso": "NP",
+      "nom_fr": "Népal",
+      "hubs": 1,
+      "trios": 3,
+      "besoin_t_an": 1746,
+      "capacite_t_an": 56420,
+      "pilotes": []
+    },
+    {
+      "iso": "NI",
+      "nom_fr": "Nicaragua",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 10790,
+      "pilotes": []
+    },
+    {
+      "iso": "NE",
+      "nom_fr": "Niger",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 52400,
+      "pilotes": []
+    },
+    {
+      "iso": "NG",
+      "nom_fr": "Nigeria",
+      "hubs": 1,
+      "trios": 4,
+      "besoin_t_an": 2328,
+      "capacite_t_an": 418090,
+      "pilotes": []
+    },
+    {
+      "iso": "NO",
+      "nom_fr": "Norvège",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 10770,
+      "pilotes": []
+    },
+    {
+      "iso": "NZ",
+      "nom_fr": "Nouvelle-Zélande",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 8220,
+      "pilotes": []
+    },
+    {
+      "iso": "OM",
+      "nom_fr": "Oman",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 8030,
+      "pilotes": []
+    },
+    {
+      "iso": "UG",
+      "nom_fr": "Ouganda",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 116190,
+      "pilotes": []
+    },
+    {
+      "iso": "UZ",
+      "nom_fr": "Ouzbékistan",
+      "hubs": 2,
+      "trios": 6,
+      "besoin_t_an": 3492,
+      "capacite_t_an": 56380,
+      "pilotes": []
+    },
+    {
+      "iso": "PK",
+      "nom_fr": "Pakistan",
+      "hubs": 2,
+      "trios": 8,
+      "besoin_t_an": 4656,
+      "capacite_t_an": 415500,
+      "pilotes": []
+    },
+    {
+      "iso": "PA",
+      "nom_fr": "Panama",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 7830,
+      "pilotes": []
+    },
+    {
+      "iso": "PY",
+      "nom_fr": "Paraguay",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 17740,
+      "pilotes": []
+    },
+    {
+      "iso": "NL",
+      "nom_fr": "Pays-Bas",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 30490,
+      "pilotes": []
+    },
+    {
+      "iso": "PE",
+      "nom_fr": "Pérou",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 59270,
+      "pilotes": []
+    },
+    {
+      "iso": "PH",
+      "nom_fr": "Philippines",
+      "hubs": 3,
+      "trios": 10,
+      "besoin_t_an": 5820,
+      "capacite_t_an": 190860,
+      "pilotes": []
+    },
+    {
+      "iso": "PL",
+      "nom_fr": "Pologne",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 66370,
+      "pilotes": []
+    },
+    {
+      "iso": "PT",
+      "nom_fr": "Portugal",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 19320,
+      "pilotes": []
+    },
+    {
+      "iso": "QA",
+      "nom_fr": "Qatar",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 4710,
+      "pilotes": []
+    },
+    {
+      "iso": "CD",
+      "nom_fr": "RDC",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 245400,
+      "pilotes": []
+    },
+    {
+      "iso": "DO",
+      "nom_fr": "Rép. dominicaine",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 18780,
+      "pilotes": []
+    },
+    {
+      "iso": "RO",
+      "nom_fr": "Roumanie",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 35490,
+      "pilotes": []
+    },
+    {
+      "iso": "GB",
+      "nom_fr": "Royaume-Uni",
+      "hubs": 2,
+      "trios": 3,
+      "besoin_t_an": 1746,
+      "capacite_t_an": 110520,
+      "pilotes": []
+    },
+    {
+      "iso": "RU",
+      "nom_fr": "Russie",
+      "hubs": 4,
+      "trios": 16,
+      "besoin_t_an": 9312,
+      "capacite_t_an": 932870,
+      "pilotes": []
+    },
+    {
+      "iso": "RW",
+      "nom_fr": "Rwanda",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 26290,
+      "pilotes": []
+    },
+    {
+      "iso": "SN",
+      "nom_fr": "Sénégal",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 33390,
+      "pilotes": []
+    },
+    {
+      "iso": "RS",
+      "nom_fr": "Serbie",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 15750,
+      "pilotes": []
+    },
+    {
+      "iso": "SL",
+      "nom_fr": "Sierra Leone",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 18660,
+      "pilotes": []
+    },
+    {
+      "iso": "SK",
+      "nom_fr": "Slovaquie",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 9110,
+      "pilotes": []
+    },
+    {
+      "iso": "SO",
+      "nom_fr": "Somalie",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 44450,
+      "pilotes": []
+    },
+    {
+      "iso": "SD",
+      "nom_fr": "Soudan",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 92290,
+      "pilotes": []
+    },
+    {
+      "iso": "SS",
+      "nom_fr": "Soudan du Sud",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 22170,
+      "pilotes": []
+    },
+    {
+      "iso": "LK",
+      "nom_fr": "Sri Lanka",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 39830,
+      "pilotes": []
+    },
+    {
+      "iso": "SE",
+      "nom_fr": "Suède",
+      "hubs": 2,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 21420,
+      "pilotes": []
+    },
+    {
+      "iso": "CH",
+      "nom_fr": "Suisse",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 15650,
+      "pilotes": []
+    },
+    {
+      "iso": "SR",
+      "nom_fr": "Suriname",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 1070,
+      "pilotes": []
+    },
+    {
+      "iso": "SY",
+      "nom_fr": "Syrie",
+      "hubs": 2,
+      "trios": 5,
+      "besoin_t_an": 2910,
+      "capacite_t_an": 37340,
+      "pilotes": []
+    },
+    {
+      "iso": "TJ",
+      "nom_fr": "Tadjikistan",
+      "hubs": 1,
+      "trios": 3,
+      "besoin_t_an": 1746,
+      "capacite_t_an": 19530,
+      "pilotes": []
+    },
+    {
+      "iso": "TZ",
+      "nom_fr": "Tanzanie",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 127810,
+      "pilotes": []
+    },
+    {
+      "iso": "TD",
+      "nom_fr": "Tchad",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 37880,
+      "pilotes": []
+    },
+    {
+      "iso": "CZ",
+      "nom_fr": "Tchéquie",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 19840,
+      "pilotes": []
+    },
+    {
+      "iso": "TH",
+      "nom_fr": "Thaïlande",
+      "hubs": 2,
+      "trios": 7,
+      "besoin_t_an": 4074,
+      "capacite_t_an": 128680,
+      "pilotes": []
+    },
+    {
+      "iso": "TG",
+      "nom_fr": "Togo",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 16740,
+      "pilotes": []
+    },
+    {
+      "iso": "TT",
+      "nom_fr": "Trinité-et-Tobago",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 2400,
+      "pilotes": []
+    },
+    {
+      "iso": "TN",
+      "nom_fr": "Tunisie",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 21590,
+      "pilotes": []
+    },
+    {
+      "iso": "TM",
+      "nom_fr": "Turkménistan",
+      "hubs": 2,
+      "trios": 5,
+      "besoin_t_an": 2910,
+      "capacite_t_an": 11650,
+      "pilotes": []
+    },
+    {
+      "iso": "TR",
+      "nom_fr": "Turquie",
+      "hubs": 5,
+      "trios": 13,
+      "besoin_t_an": 7566,
+      "capacite_t_an": 707630,
+      "pilotes": []
+    },
+    {
+      "iso": "UA",
+      "nom_fr": "Ukraine",
+      "hubs": 2,
+      "trios": 3,
+      "besoin_t_an": 1746,
+      "capacite_t_an": 66510,
+      "pilotes": []
+    },
+    {
+      "iso": "UY",
+      "nom_fr": "Uruguay",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 7260,
+      "pilotes": []
+    },
+    {
+      "iso": "VE",
+      "nom_fr": "Venezuela",
+      "hubs": 1,
+      "trios": 1,
+      "besoin_t_an": 582,
+      "capacite_t_an": 48510,
+      "pilotes": []
+    },
+    {
+      "iso": "VN",
+      "nom_fr": "Viêt Nam",
+      "hubs": 1,
+      "trios": 5,
+      "besoin_t_an": 2910,
+      "capacite_t_an": 599650,
+      "pilotes": []
+    },
+    {
+      "iso": "YE",
+      "nom_fr": "Yémen",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 62860,
+      "pilotes": []
+    },
+    {
+      "iso": "ZM",
+      "nom_fr": "Zambie",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 52230,
+      "pilotes": []
+    },
+    {
+      "iso": "ZW",
+      "nom_fr": "Zimbabwe",
+      "hubs": 1,
+      "trios": 2,
+      "besoin_t_an": 1164,
+      "capacite_t_an": 34020,
+      "pilotes": []
+    }
+  ],
+  "marqueurs_secondaires": [
+    {
+      "id": "gh-ashanti",
+      "lon": -1.8,
+      "lat": 6.9,
+      "mu_centre": "35.2",
+      "mu_mediane": "38.3",
+      "mu_moyenne": "41.8",
+      "note": "Cacao Ghana (Ashanti) - veille agronomique"
+    },
+    {
+      "id": "cdci-sud-ouest",
+      "lon": -7,
+      "lat": 5.25,
+      "mu_centre": "255.1",
+      "mu_mediane": "255.1",
+      "mu_moyenne": "277.0",
+      "note": "Cacao Côte d'Ivoire (sud-ouest) - veille agronomique"
+    }
+  ]
+}
