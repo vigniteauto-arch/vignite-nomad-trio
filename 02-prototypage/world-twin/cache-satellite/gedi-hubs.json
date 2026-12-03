@@ -1,0 +1,54 @@
+{
+ "produit": "GEDI L4A AGB Density V3 (GEDI04_A, NASA GEDI - ORNL DAAC)",
+ "genere": "2026-12-03T18:51:36Z",
+ "rayon_km": 25.0,
+ "sensibilite_min": 0.95,
+ "unite_agbd": "Mg/ha (tonnes de biomasse aeriennes par hectare)",
+ "hubs": [
+  {
+   "id": "fr-rhone",
+   "lon": 4.81,
+   "lat": 44.23,
+   "statut": "erreur",
+   "erreur": "\"Unable to synchronously open object (object 'l4_quality_flag' doesn't exist)\""
+  },
+  {
+   "id": "ch-leman",
+   "lon": 6.73,
+   "lat": 46.5,
+   "statut": "aucune empreinte de qualite dans le rayon"
+  },
+  {
+   "id": "it-puglia",
+   "lon": 15.54,
+   "lat": 41.48,
+   "statut": "erreur",
+   "erreur": "\"Unable to synchronously open object (object 'l4_quality_flag' doesn't exist)\""
+  },
+  {
+   "id": "es-extremadura",
+   "lon": -6.97,
+   "lat": 38.89,
+   "statut": "aucune empreinte de qualite dans le rayon"
+  },
+  {
+   "id": "ar-cuyo",
+   "lon": -68.9,
+   "lat": -32.95,
+   "statut": "aucune empreinte de qualite dans le rayon"
+  },
+  {
+   "id": "ar-misiones",
+   "lon": -55.83,
+   "lat": -27.45,
+   "statut": "aucune empreinte de qualite dans le rayon"
+  },
+  {
+   "id": "ma-atlas",
+   "lon": -5.55,
+   "lat": 33.89,
+   "statut": "erreur",
+   "erreur": "\"Unable to synchronously open object (object 'l4_quality_flag' doesn't exist)\""
+  }
+ ]
+}

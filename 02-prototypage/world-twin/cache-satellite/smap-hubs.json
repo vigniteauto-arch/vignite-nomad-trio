@@ -1,0 +1,56 @@
+{
+ "produit": "SMAP L4 Global 3-hourly 9 km (SPL4SMGP, NASA SMAP - NSIDC)",
+ "genere": "2026-12-03T18:51:36Z",
+ "unite": "m3/m3 (volume d'eau par volume de sol)",
+ "hubs": [
+  {
+   "id": "fr-rhone",
+   "lon": 4.81,
+   "lat": 44.23,
+   "statut": "erreur",
+   "erreur": "'grilles de geolocalisation SMAP introuvables'"
+  },
+  {
+   "id": "ch-leman",
+   "lon": 6.73,
+   "lat": 46.5,
+   "statut": "erreur",
+   "erreur": "'grilles de geolocalisation SMAP introuvables'"
+  },
+  {
+   "id": "it-puglia",
+   "lon": 15.54,
+   "lat": 41.48,
+   "statut": "erreur",
+   "erreur": "'grilles de geolocalisation SMAP introuvables'"
+  },
+  {
+   "id": "es-extremadura",
+   "lon": -6.97,
+   "lat": 38.89,
+   "statut": "erreur",
+   "erreur": "'grilles de geolocalisation SMAP introuvables'"
+  },
+  {
+   "id": "ar-cuyo",
+   "lon": -68.9,
+   "lat": -32.95,
+   "statut": "erreur",
+   "erreur": "'grilles de geolocalisation SMAP introuvables'"
+  },
+  {
+   "id": "ar-misiones",
+   "lon": -55.83,
+   "lat": -27.45,
+   "statut": "erreur",
+   "erreur": "'grilles de geolocalisation SMAP introuvables'"
+  },
+  {
+   "id": "ma-atlas",
+   "lon": -5.55,
+   "lat": 33.89,
+   "statut": "erreur",
+   "erreur": "'grilles de geolocalisation SMAP introuvables'"
+  }
+ ]
+}

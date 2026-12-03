@@ -1,0 +1,57 @@
+{
+ "produit": "NDVI Sentinel-2 L2A (Copernicus Data Space Ecosystem, Statistical API)",
+ "genere": "2026-12-03T18:51:58Z",
+ "intervalle": "P10D",
+ "nuage_max": 0.4,
+ "hubs": [
+  {
+   "id": "fr-rhone",
+   "lon": 4.81,
+   "lat": 44.23,
+   "statut": "erreur",
+   "erreur": "400 Client Error: Bad Request for url: https://sh.dataspace.copernicus.eu/api/v1/statistics"
+  },
+  {
+   "id": "ch-leman",
+   "lon": 6.73,
+   "lat": 46.5,
+   "statut": "erreur",
+   "erreur": "400 Client Error: Bad Request for url: https://sh.dataspace.copernicus.eu/api/v1/statistics"
+  },
+  {
+   "id": "it-puglia",
+   "lon": 15.54,
+   "lat": 41.48,
+   "statut": "erreur",
+   "erreur": "400 Client Error: Bad Request for url: https://sh.dataspace.copernicus.eu/api/v1/statistics"
+  },
+  {
+   "id": "es-extremadura",
+   "lon": -6.97,
+   "lat": 38.89,
+   "statut": "erreur",
+   "erreur": "400 Client Error: Bad Request for url: https://sh.dataspace.copernicus.eu/api/v1/statistics"
+  },
+  {
+   "id": "ar-cuyo",
+   "lon": -68.9,
+   "lat": -32.95,
+   "statut": "erreur",
+   "erreur": "400 Client Error: Bad Request for url: https://sh.dataspace.copernicus.eu/api/v1/statistics"
+  },
+  {
+   "id": "ar-misiones",
+   "lon": -55.83,
+   "lat": -27.45,
+   "statut": "erreur",
+   "erreur": "400 Client Error: Bad Request for url: https://sh.dataspace.copernicus.eu/api/v1/statistics"
+  },
+  {
+   "id": "ma-atlas",
+   "lon": -5.55,
+   "lat": 33.89,
+   "statut": "erreur",
+   "erreur": "400 Client Error: Bad Request for url: https://sh.dataspace.copernicus.eu/api/v1/statistics"
+  }
+ ]
+}
