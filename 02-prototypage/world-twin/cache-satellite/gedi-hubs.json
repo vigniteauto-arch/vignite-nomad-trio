@@ -1,6 +1,6 @@
 {
  "produit": "GEDI L4A AGB Density V3 (GEDI04_A, NASA GEDI - ORNL DAAC)",
- "genere": "2026-12-03T19:00:01Z",
+ "genere": "2026-12-03T19:13:13Z",
  "rayon_km": 25.0,
  "sensibilite_min": 0.95,
  "unite_agbd": "Mg/ha (tonnes de biomasse aeriennes par hectare)",
@@ -9,42 +9,59 @@
    "id": "fr-rhone",
    "lon": 4.81,
    "lat": 44.23,
+   "granules_trouves": 1,
+   "empreintes_rayon": 2940,
+   "granules_telecharges": 1,
    "statut": "aucune empreinte de qualite dans le rayon sur les orbites recentes"
   },
   {
    "id": "ch-leman",
    "lon": 6.73,
    "lat": 46.5,
+   "granules_trouves": 0,
+   "granules_telecharges": 0,
    "statut": "aucune empreinte de qualite dans le rayon sur les orbites recentes"
   },
   {
    "id": "it-puglia",
    "lon": 15.54,
    "lat": 41.48,
+   "granules_trouves": 1,
+   "empreintes_rayon": 6867,
+   "granules_telecharges": 1,
    "statut": "aucune empreinte de qualite dans le rayon sur les orbites recentes"
   },
   {
    "id": "es-extremadura",
    "lon": -6.97,
    "lat": 38.89,
+   "granules_trouves": 0,
+   "granules_telecharges": 0,
    "statut": "aucune empreinte de qualite dans le rayon sur les orbites recentes"
   },
   {
    "id": "ar-cuyo",
    "lon": -68.9,
    "lat": -32.95,
+   "granules_trouves": 0,
+   "granules_telecharges": 0,
    "statut": "aucune empreinte de qualite dans le rayon sur les orbites recentes"
   },
   {
    "id": "ar-misiones",
    "lon": -55.83,
    "lat": -27.45,
+   "granules_trouves": 0,
+   "granules_telecharges": 0,
    "statut": "aucune empreinte de qualite dans le rayon sur les orbites recentes"
   },
   {
    "id": "ma-atlas",
    "lon": -5.55,
    "lat": 33.89,
+   "granules_trouves": 1,
+   "empreintes_rayon": 2639,
+   "granules_telecharges": 1,
    "statut": "aucune empreinte de qualite dans le rayon sur les orbites recentes"
   }
  ]
