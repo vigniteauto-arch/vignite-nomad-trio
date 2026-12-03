@@ -5,6 +5,11 @@ World Twin - cache satellites GEDI L4A et SMAP L4 pour les 7 hubs pilotes.
 Sans earthaccess : recherche via CMR (Common Metadata Repository) puis
 telechargement direct avec le jeton Earthdata en en-tete Authorization Bearer.
 
+GEDI L4A V3 : le drapeau qualite s'appelle l4a_quality_flag_rel3 dans la
+version 3 (l'ancien nom l4_quality_flag n'existe plus).
+
+SMAP L4 : les coordonnees sont decouvertes dynamiquement dans le fichier HDF5.
+
 Sortie : 02-prototypage/world-twin/cache-satellite/gedi-hubs.json et smap-hubs.json
 Donnees 100 pour cent publiques (NASA), aucune donnee proprietaire.
 
@@ -12,9 +17,6 @@ Jeton : variable d'environnement EARTHDATA_TOKEN (secret GitHub EARTHDATA_TOKEN)
 Le jeton Earthdata expire 60 jours apres sa creation : en cas d'erreur 401,
 regenerer un jeton sur https://urs.earthdata.nasa.gov (profil, Generate Token)
 puis mettre a jour le secret GitHub.
-
-Prerequis licences : accepter une fois la licence de GEDI L4A AGB Density V3
-et de SPL4SMGP (SMAP L4) dans https://search.earthdata.nasa.gov.
 """
 
 import datetime as dt
@@ -29,7 +31,7 @@ import requests
 OUT_DIR = "02-prototypage/world-twin/cache-satellite"
 RAYON_KM = 25.0
 GEDI_SENS_MIN = 0.95
-GEDI_MAX_GRANULES = 3
+GEDI_MAX_GRANULES = 6
 GEDI_N_JOURS = 540
 SMAP_N_JOURS = 3
 CMR_URL = "https://cmr.earthdata.nasa.gov/search/granules.json"
@@ -47,19 +49,13 @@ HUBS = [
 NOW = dt.datetime.now(dt.timezone.utc)
 
 
-def haversine_km(lat1, lon1, lat2, lon2):
+def distance_km(lon, lat, h):
     r = 6371.0088
-    p1, p2 = np.radians(lat1), np.radians(lat2)
+    p1, p2 = np.radians(np.full_like(np.asarray(lat, dtype=float), h["lat"])), np.radians(np.asarray(lat, dtype=float))
     dp = p2 - p1
-    dl = np.radians(lon2 - lon1)
+    dl = np.radians(np.asarray(lon, dtype=float) - h["lon"])
     a = np.sin(dp / 2) ** 2 + np.cos(p1) * np.cos(p2) * np.sin(dl / 2) ** 2
     return 2 * r * np.arcsin(np.sqrt(a))
-
-
-def distance_km(lon, lat, h):
-    lon = np.asarray(lon, dtype=float)
-    lat = np.asarray(lat, dtype=float)
-    return haversine_km(np.full_like(lat, h["lat"]), np.full_like(lat, h["lon"]), lat, lon)
 
 
 def session_jeton():
@@ -114,7 +110,7 @@ def gedi(session):
                 "short_name": "GEDI_L4A_AGB_Density_V3_2508",
                 "point": str(h["lon"]) + "," + str(h["lat"]),
                 "temporal": debut + "," + fin,
-                "page_size": 10,
+                "page_size": 20,
                 "sort_key": "-start_date",
             })
             empreintes = []
@@ -129,7 +125,7 @@ def gedi(session):
                 try:
                     print("GEDI hub " + h["id"] + " : telechargement " + granule.get("producer_granule_id", "?"), flush=True)
                     telecharger(session, url, chemin)
-                except Exception as exc:
+                except Exception as exc:  # noqa: BLE001
                     print("GEDI hub " + h["id"] + " : telechargement refuse (" + str(exc)[:120] + ")", flush=True)
                     continue
                 utilisees += 1
@@ -139,19 +135,31 @@ def gedi(session):
                         for beam in f.keys():
                             if not beam.startswith("BEAM"):
                                 continue
+                            cles = set(f[beam].keys())
+                            requis = {"lat_lowestmode", "lon_lowestmode", "agbd", "sensitivity"}
+                            if not requis <= cles:
+                                continue
                             lat = f[beam]["lat_lowestmode"][:]
                             lon = f[beam]["lon_lowestmode"][:]
                             agbd = f[beam]["agbd"][:]
                             sens = f[beam]["sensitivity"][:]
-                            qf = f[beam]["l4_quality_flag"][:]
-                            deg = f[beam]["degrade_flag"][:]
+                            qf = None
+                            for nom_qf in ("l4a_quality_flag_rel3", "l4_quality_flag"):
+                                if nom_qf in cles:
+                                    qf = f[beam][nom_qf][:]
+                                    break
+                            if "degrade_flag" in cles:
+                                deg = f[beam]["degrade_flag"][:]
+                            else:
+                                deg = np.zeros(len(agbd), dtype=bool)
                             masque = (
-                                (qf == 1)
+                                (agbd > -9998)
                                 & (sens >= GEDI_SENS_MIN)
                                 & (deg == 0)
-                                & (agbd > -9998)
                                 & (distance_km(lon, lat, h) <= RAYON_KM)
                             )
+                            if qf is not None:
+                                masque = masque & (qf == 1)
                             if not masque.any():
                                 continue
                             for la, lo, ag in zip(lat[masque], lon[masque], agbd[masque]):
@@ -176,7 +184,7 @@ def gedi(session):
                 entry["dates"] = [empreintes[-1]["date"], empreintes[0]["date"]]
                 entry["empreintes"] = empreintes
             else:
-                entry["statut"] = "aucune empreinte de qualite dans le rayon"
+                entry["statut"] = "aucune empreinte de qualite dans le rayon sur les orbites recentes"
         except Exception as exc:  # noqa: BLE001
             entry["statut"] = "erreur"
             entry["erreur"] = str(exc)[:300]
@@ -186,23 +194,24 @@ def gedi(session):
     return out
 
 
-def _index_ease_2d(f, h):
-    candidats = [
-        ("Geolocation/cell_lat", "Geolocation/cell_lon"),
-        ("Geolocation/latitude", "Geolocation/longitude"),
-    ]
-    for klat, klon in candidats:
-        if klat in f and klon in f:
-            lat = f[klat][:]
-            lon = f[klon][:]
-            if lat.ndim == 1 and lon.ndim == 1:
-                iy = int(np.abs(lat - h["lat"]).argmin())
-                ix = int(np.abs(lon - h["lon"]).argmin())
-                return iy, ix
-            d2 = (lat - h["lat"]) ** 2 + (lon - h["lon"]) ** 2
-            iy, ix = np.unravel_index(np.argmin(d2), d2.shape)
-            return int(iy), int(ix)
-    raise KeyError("grilles de geolocalisation SMAP introuvables")
+def _lister_datasets(f):
+    noms = []
+    f.visititems(lambda nom, obj: noms.append(nom) if isinstance(obj, h5py.Dataset) else None)
+    return noms
+
+
+def _trouver_grille_latlon(f):
+    """Cherche des grilles latitude/longitude 2D, quel que soit le groupe."""
+    lat_nom, lon_nom = None, None
+    for nom in _lister_datasets(f):
+        base = nom.rsplit("/", 1)[-1].lower()
+        if lat_nom is None and "lat" in base:
+            if f[nom].ndim == 2:
+                lat_nom = nom
+        if lon_nom is None and "lon" in base:
+            if f[nom].ndim == 2:
+                lon_nom = nom
+    return lat_nom, lon_nom
 
 
 def smap(session):
@@ -238,23 +247,20 @@ def smap(session):
         telecharger(session, lien_https(granule), chemin)
         date_granule = (granule.get("time_start") or "")[:16]
         with h5py.File(chemin) as f:
-            geo_x, geo_y = None, None
-            if "Geolocation/x" in f and "Geolocation/y" in f:
-                geo_x = f["Geolocation/x"][:]
-                geo_y = f["Geolocation/y"][:]
-            rayon_sphere = 6371228.0
+            lat_nom, lon_nom = _trouver_grille_latlon(f)
+            if lat_nom is None or lon_nom is None:
+                apercu = ", ".join(_lister_datasets(f)[:40])
+                raise KeyError("grilles latitude/longitude introuvables dans le fichier SMAP. Datasets presents : " + apercu)
+            print("SMAP : grilles trouvees " + lat_nom + " / " + lon_nom, flush=True)
+            grille_lat = f[lat_nom][:]
+            grille_lon = f[lon_nom][:]
             sm_surface = f["Geophysical_Data/sm_surface"]
             sm_rootzone = f["Geophysical_Data/sm_rootzone"]
             for h in HUBS:
                 entry = {"id": h["id"], "lon": h["lon"], "lat": h["lat"]}
                 try:
-                    if geo_x is not None and geo_y is not None:
-                        x = rayon_sphere * np.radians(h["lon"])
-                        y = rayon_sphere * np.sin(np.radians(h["lat"]))
-                        ix = int(np.abs(geo_x - x).argmin())
-                        iy = int(np.abs(geo_y - y).argmin())
-                    else:
-                        iy, ix = _index_ease_2d(f, h)
+                    d2 = (grille_lat - h["lat"]) ** 2 + (grille_lon - h["lon"]) ** 2
+                    iy, ix = np.unravel_index(np.argmin(d2), d2.shape)
                     surf = float(sm_surface[iy, ix])
                     root = float(sm_rootzone[iy, ix])
                     if surf <= -100 or surf > 1.0:
