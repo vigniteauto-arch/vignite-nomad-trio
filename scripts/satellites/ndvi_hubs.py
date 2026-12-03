@@ -21,6 +21,7 @@ Si les secrets sont absents, le script s'arrete proprement sans erreur
 import datetime as dt
 import json
 import os
+import time
 
 import requests
 
@@ -102,12 +103,19 @@ def ndvi_hub(jeton, hub, debut, fin):
             "evalscript": EVALSCRIPT,
         },
     }
-    reponse = requests.post(
-        "https://sh.dataspace.copernicus.eu/api/v1/statistics",
-        headers={"Authorization": "Bearer " + jeton, "Content-Type": "application/json", "Accept": "application/json"},
-        json=corps,
-        timeout=120,
-    )
+    reponse = None
+    for tentative in range(3):
+        reponse = requests.post(
+            "https://sh.dataspace.copernicus.eu/api/v1/statistics",
+            headers={"Authorization": "Bearer " + jeton, "Content-Type": "application/json", "Accept": "application/json"},
+            json=corps,
+            timeout=120,
+        )
+        if reponse.status_code in (429, 500, 502, 503):
+            print("NDVI hub " + hub["id"] + " : erreur transitoire HTTP " + str(reponse.status_code) + ", nouvelle tentative", flush=True)
+            time.sleep(20)
+            continue
+        break
     if reponse.status_code != 200:
         raise RuntimeError("HTTP " + str(reponse.status_code) + " : " + reponse.text[:250])
     donnees = reponse.json()
