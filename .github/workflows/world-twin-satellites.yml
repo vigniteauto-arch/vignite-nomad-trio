@@ -2,8 +2,8 @@ name: World Twin - cache satellites GEDI SMAP NDVI
 
 on:
   schedule:
-    # 06:00 UTC = 07:00 Paris, avant la tache World Twin de 08h10
-    - cron: "0 6 * * *"
+    # 05:37 UTC = 06:37 Paris, minute creuse (eviter le debut d'heure, charge GitHub), avant la tache World Twin de 08h10
+    - cron: "37 5 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -24,17 +24,37 @@ jobs:
         run: pip install --quiet "earthaccess>=0.9" h5py numpy requests
 
       - name: GEDI L4A et SMAP L4
+        id: gedi_smap
+        continue-on-error: true
         env:
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
         run: python scripts/satellites/gedi_smap_hubs.py
 
       - name: NDVI Copernicus (silencieux si secrets absents)
+        id: ndvi
+        continue-on-error: true
         env:
           COPERNICUS_USERNAME: ${{ secrets.COPERNICUS_USERNAME }}
           COPERNICUS_PASSWORD: ${{ secrets.COPERNICUS_PASSWORD }}
         run: python scripts/satellites/ndvi_hubs.py
 
-      - name: Commit du cache
+      - name: Journal de run lisible par l'assistant (statuts seuls, aucune donnee sensible)
+        if: always()
+        run: |
+          mkdir -p 02-prototypage/world-twin/cache-satellite
+          cat > 02-prototypage/world-twin/cache-satellite/run-status.json <<EOF
+          {
+            "run_utc": "$(date -u +%FT%TZ)",
+            "run_id": "$GITHUB_RUN_ID",
+            "conclusion_job": "${{ job.status }}",
+            "gedi_smap": "${{ steps.gedi_smap.outcome }}",
+            "ndvi": "${{ steps.ndvi.outcome }}",
+            "note": "success / failure / skipped. En cas de failure, motif detaile uniquement dans l'onglet Actions GitHub (jamais de jeton ni de secret dans ce fichier)."
+          }
+          EOF
+
+      - name: Commit du cache et du journal
+        if: always()
         run: |
           git config user.name "world-twin-robot"
           git config user.email "actions@github.com"
@@ -42,6 +62,12 @@ jobs:
           if git diff --cached --quiet; then
             echo "cache inchange, rien a committer"
           else
-            git commit -m "cache satellites du $(date -u +%F)"
+            git commit -m "cache satellites du $(date -u +%F) - run $GITHUB_RUN_ID gedi_smap=${{ steps.gedi_smap.outcome }} ndvi=${{ steps.ndvi.outcome }}"
             git push
           fi
+
+      - name: Echec visible dans l'onglet Actions si une etape a echoue
+        if: ${{ steps.gedi_smap.outcome == 'failure' || steps.ndvi.outcome == 'failure' }}
+        run: |
+          echo "Au moins une etape satellites a echoue : voir run-status.json et l'onglet Actions pour le motif."
+          exit 1
