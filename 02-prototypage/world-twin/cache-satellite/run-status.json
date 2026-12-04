@@ -1,8 +1,8 @@
 {
-  "run_utc": "2026-12-04T08:19:41Z",
-  "run_id": "47295979886",
+  "run_utc": "2026-12-04T08:33:26Z",
+  "run_id": "47298106317",
   "conclusion_job": "success",
-  "gedi_smap": "failure",
+  "gedi_smap": "success",
   "ndvi": "success",
   "note": "success / failure / skipped. En cas de failure, motif detaile uniquement dans l'onglet Actions GitHub (jamais de jeton ni de secret dans ce fichier)."
 }
