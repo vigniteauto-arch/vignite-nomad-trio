@@ -15,12 +15,26 @@ Jeton : variable d'environnement EARTHDATA_TOKEN (secret GitHub EARTHDATA_TOKEN)
 Le jeton Earthdata expire 60 jours apres sa creation : en cas d'erreur 401,
 regenerer un jeton sur https://urs.earthdata.nasa.gov (profil, Generate Token)
 puis mettre a jour le secret GitHub.
+
+Correctifs du 04/12/2026 (echec run 47293167045, "aucun granule SMAP recent") :
+1. SMAP_N_JOURS passe de 3 a 7 : la latence de publication NSIDC du produit
+   SPL4SMGP est de l'ordre de 3 jours et depasse parfois la fenetre de 3 jours
+   (le run du 03/12 n'avait passe que parce que le granule du 30/11 tombait
+   juste dedans). Garde-fou conserve : si le granule le plus recent a plus de
+   7 jours, erreur explicite (decrochage reel de la publication, a alerter).
+2. Nouvelle tentative de recherche CMR apres 20 secondes si la reponse est
+   vide (CMR a des ratages passagers).
+3. Bug de la boucle principale corrige : les deux fichiers sont maintenant
+   ecrits independamment, GEDI est sauvegarde meme si SMAP echoue (l'echec
+   SMAP est repropage a la fin pour que le run reste rouge et que run-status
+   le journalise).
 """
 
 import datetime as dt
 import json
 import os
 import shutil
+import time
 
 import h5py
 import numpy as np
@@ -29,7 +43,8 @@ import requests
 OUT_DIR = "02-prototypage/world-twin/cache-satellite"
 RAYON_KM = 25.0
 GEDI_MAX_GRANULES = 5
-SMAP_N_JOURS = 3
+SMAP_N_JOURS = 7
+SMAP_N_JOURS_ALERTE = 7
 CMR_URL = "https://cmr.earthdata.nasa.gov/search/granules.json"
 
 HUBS = [
@@ -67,6 +82,18 @@ def chercher_granules(session, params):
     reponse = session.get(CMR_URL, params=params, timeout=60)
     reponse.raise_for_status()
     return reponse.json().get("feed", {}).get("entry", []) or []
+
+
+def chercher_granules_avec_reessai(session, params, libelle):
+    """Recherche CMR avec une nouvelle tentative en cas de reponse vide (ratage passager du CMR)."""
+    for tentative in (1, 2):
+        granules = chercher_granules(session, params)
+        if granules:
+            return granules
+        print(libelle + " : reponse vide du CMR (tentative " + str(tentative) + "/2)", flush=True)
+        if tentative == 1:
+            time.sleep(20)
+    return []
 
 
 def lien_https(granule):
@@ -237,15 +264,19 @@ def smap(session):
     debut = (NOW - dt.timedelta(days=SMAP_N_JOURS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     fin = NOW.strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
-        print("SMAP : recherche du granule global le plus recent", flush=True)
-        granules = chercher_granules(session, {
+        print("SMAP : recherche du granule global le plus recent (fenetre " + debut + " a " + fin + ")", flush=True)
+        granules = chercher_granules_avec_reessai(session, {
             "short_name": "SPL4SMGP",
             "temporal": debut + "," + fin,
             "page_size": 10,
             "sort_key": "-start_date",
-        })
+        }, "SMAP")
         if not granules:
-            raise RuntimeError("aucun granule SMAP recent")
+            raise RuntimeError(
+                "aucun granule SMAP dans la fenetre de " + str(SMAP_N_JOURS)
+                + " jours (latence NSIDC habituelle environ 3 jours : si cela persiste plusieurs jours, "
+                "verifier la publication du produit SPL4SMGP sur le site NSIDC)"
+            )
         granule = None
         for g in granules:
             if lien_https(g):
@@ -253,8 +284,11 @@ def smap(session):
                 break
         if granule is None:
             raise RuntimeError("aucun lien de telechargement HTTPS dans les granules SMAP")
+        age_jours = (NOW - dt.datetime.strptime(granule.get("time_start", "")[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=dt.timezone.utc)).total_seconds() / 86400.0
+        if age_jours > SMAP_N_JOURS_ALERTE:
+            raise RuntimeError("granule SMAP le plus recent trop ancien : " + str(round(age_jours, 1)) + " jours")
         chemin = os.path.join(tmp, "smap.h5")
-        print("SMAP : telechargement " + granule.get("producer_granule_id", "?"), flush=True)
+        print("SMAP : telechargement " + granule.get("producer_granule_id", "?") + " (donnees du " + str(granule.get("time_start", "?")) + ")", flush=True)
         telecharger(session, lien_https(granule), chemin)
         date_granule = (granule.get("time_start") or "")[:16]
         with h5py.File(chemin) as f:
@@ -294,11 +328,21 @@ def smap(session):
 def main():
     session = session_jeton()
     os.makedirs(OUT_DIR, exist_ok=True)
-    for nom, donnees in (("gedi-hubs.json", gedi(session)), ("smap-hubs.json", smap(session))):
+    echecs = []
+    # Ecriture independante : GEDI est sauvegarde meme si SMAP echoue (correctif du 04/12/2026).
+    for nom, producteur in (("gedi-hubs.json", gedi), ("smap-hubs.json", smap)):
+        try:
+            donnees = producteur(session)
+        except Exception as exc:  # noqa: BLE001
+            print(nom + " : ECHEC - " + str(exc)[:200], flush=True)
+            echecs.append(nom + " : " + str(exc)[:200])
+            continue
         chemin = os.path.join(OUT_DIR, nom)
         with open(chemin, "w", encoding="utf-8") as fd:
             json.dump(donnees, fd, ensure_ascii=False, indent=1)
         print("ecrit : " + chemin, flush=True)
+    if echecs:
+        raise RuntimeError("produits en echec : " + " | ".join(echecs))
 
 
 if __name__ == "__main__":
