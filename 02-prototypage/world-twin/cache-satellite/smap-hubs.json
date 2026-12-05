@@ -1,6 +1,6 @@
 {
  "produit": "SMAP L4 Global 3-hourly 9 km (SPL4SMGP, NASA SMAP - NSIDC)",
- "genere": "2026-12-04T08:30:41Z",
+ "genere": "2026-12-05T14:40:13Z",
  "unite": "m3/m3 (volume d'eau par volume de sol)",
  "hubs": [
   {
@@ -8,63 +8,63 @@
    "lon": 4.81,
    "lat": 44.23,
    "statut": "ok",
-   "date": "2026-11-30T21:00",
-   "sm_surface": 0.3475,
-   "sm_rootzone": 0.3416
+   "date": "2026-12-02T21:00",
+   "sm_surface": 0.5415,
+   "sm_rootzone": 0.5556
   },
   {
    "id": "ch-leman",
    "lon": 6.73,
    "lat": 46.5,
    "statut": "ok",
-   "date": "2026-11-30T21:00",
-   "sm_surface": 0.8295,
-   "sm_rootzone": 0.9282
+   "date": "2026-12-02T21:00",
+   "sm_surface": 0.4357,
+   "sm_rootzone": 0.418
   },
   {
    "id": "it-puglia",
    "lon": 15.54,
    "lat": 41.48,
    "statut": "ok",
-   "date": "2026-11-30T21:00",
-   "sm_surface": 0.3561,
-   "sm_rootzone": 0.3765
+   "date": "2026-12-02T21:00",
+   "sm_surface": 0.3192,
+   "sm_rootzone": 0.3163
   },
   {
    "id": "es-extremadura",
    "lon": -6.97,
    "lat": 38.89,
    "statut": "ok",
-   "date": "2026-11-30T21:00",
-   "sm_surface": 0.3634,
-   "sm_rootzone": 0.3361
+   "date": "2026-12-02T21:00",
+   "sm_surface": 0.2166,
+   "sm_rootzone": 0.2257
   },
   {
    "id": "ar-cuyo",
    "lon": -68.9,
    "lat": -32.95,
    "statut": "ok",
-   "date": "2026-11-30T21:00",
-   "sm_surface": 0.0134,
-   "sm_rootzone": 0.2188
+   "date": "2026-12-02T21:00",
+   "sm_surface": 0.0374,
+   "sm_rootzone": 0.0502
   },
   {
    "id": "ar-misiones",
    "lon": -55.83,
    "lat": -27.45,
    "statut": "ok",
-   "date": "2026-11-30T21:00",
-   "sm_surface": 0.0633,
-   "sm_rootzone": 0.2221
+   "date": "2026-12-02T21:00",
+   "sm_surface": 0.0359,
+   "sm_rootzone": 0.019
   },
   {
    "id": "ma-atlas",
    "lon": -5.55,
    "lat": 33.89,
    "statut": "ok",
-   "date": "2026-11-30T21:00",
-   "sm_surface": 0.3371,
-   "sm_rootzone": 0.3024
+   "date": "2026-12-02T21:00",
+   "sm_surface": 0.2938,
+   "sm_rootzone": 0.2655
   }
  ]
 }
