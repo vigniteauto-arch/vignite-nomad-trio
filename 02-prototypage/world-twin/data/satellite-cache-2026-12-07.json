@@ -1,0 +1,369 @@
+{
+  "date_sourcage": "2026-12-07",
+  "source": "Dépôt privé vigniteauto-arch/vignite-nomad-trio, dossier 02-prototypage/world-twin/cache-satellite/, lu via le connecteur github_nomad_trio_fe46. Action GitHub quotidienne world-twin-satellites, dernier run commis 47662094634 du 2026-12-06T14:42:14Z (conclusion success, gedi_smap success, ndvi success) : aucun run du 07/12 encore commis au moment de la lecture de la tâche 08h10 (absence notée dans la trace, pas une erreur). Les valeurs des trois couches sont identiques au condensé du 06/12. Aucun jeton manipulé depuis le bac à sable.",
+  "gedi": {
+    "produit": "GEDI L4A AGB Density V3 (GEDI04_A, NASA GEDI - ORNL DAAC)",
+    "genere": "2026-12-06T14:39:07Z",
+    "rayon_km": 25,
+    "unite": "Mg/ha (tonnes de biomasse aériennes par hectare)",
+    "hubs": {
+      "fr-rhone": {
+        "statut": "ok",
+        "qualite": "sensibilite >= 0.90, non degrade",
+        "n_empreintes": 60,
+        "agbd_moyen": 59.5,
+        "agbd_median": 42.36,
+        "agbd_max": 178.16,
+        "date_recente": "2025-06-22",
+        "n_recentes": 60,
+        "agbd_median_recentes": 42.36,
+        "agbd_moyen_recentes": 59.5,
+        "top5_recentes": [
+          {
+            "date": "2025-06-22",
+            "agbd": 50.81
+          },
+          {
+            "date": "2025-06-22",
+            "agbd": 33.77
+          },
+          {
+            "date": "2025-06-22",
+            "agbd": 36.13
+          },
+          {
+            "date": "2025-06-22",
+            "agbd": 41.44
+          },
+          {
+            "date": "2025-06-22",
+            "agbd": 48.89
+          }
+        ]
+      },
+      "ch-leman": {
+        "statut": "ok",
+        "qualite": "drapeau qualite uniquement",
+        "n_empreintes": 60,
+        "agbd_moyen": 29.17,
+        "agbd_median": 12.39,
+        "agbd_max": 128.21,
+        "date_recente": "2025-04-11",
+        "n_recentes": 60,
+        "agbd_median_recentes": 12.4,
+        "agbd_moyen_recentes": 29.17,
+        "top5_recentes": [
+          {
+            "date": "2025-04-11",
+            "agbd": 9.48
+          },
+          {
+            "date": "2025-04-11",
+            "agbd": 10.23
+          },
+          {
+            "date": "2025-04-11",
+            "agbd": 9.26
+          },
+          {
+            "date": "2025-04-11",
+            "agbd": 8.84
+          },
+          {
+            "date": "2025-04-11",
+            "agbd": 9.48
+          }
+        ]
+      },
+      "it-puglia": {
+        "statut": "ok",
+        "qualite": "sensibilite >= 0.90, non degrade",
+        "n_empreintes": 60,
+        "agbd_moyen": 9.34,
+        "agbd_median": 9.3,
+        "agbd_max": 11.75,
+        "date_recente": "2025-06-19",
+        "n_recentes": 60,
+        "agbd_median_recentes": 9.3,
+        "agbd_moyen_recentes": 9.34,
+        "top5_recentes": [
+          {
+            "date": "2025-06-19",
+            "agbd": 11.75
+          },
+          {
+            "date": "2025-06-19",
+            "agbd": 9.23
+          },
+          {
+            "date": "2025-06-19",
+            "agbd": 9.46
+          },
+          {
+            "date": "2025-06-19",
+            "agbd": 9.76
+          },
+          {
+            "date": "2025-06-19",
+            "agbd": 8.65
+          }
+        ]
+      },
+      "es-extremadura": {
+        "statut": "ok",
+        "qualite": "drapeau qualite uniquement",
+        "n_empreintes": 60,
+        "agbd_moyen": 11.96,
+        "agbd_median": 2.18,
+        "agbd_max": 92.2,
+        "date_recente": "2025-05-03",
+        "n_recentes": 60,
+        "agbd_median_recentes": 2.18,
+        "agbd_moyen_recentes": 11.96,
+        "top5_recentes": [
+          {
+            "date": "2025-05-03",
+            "agbd": 1.16
+          },
+          {
+            "date": "2025-05-03",
+            "agbd": 5.66
+          },
+          {
+            "date": "2025-05-03",
+            "agbd": 2.18
+          },
+          {
+            "date": "2025-05-03",
+            "agbd": 48.53
+          },
+          {
+            "date": "2025-05-03",
+            "agbd": 2.64
+          }
+        ]
+      },
+      "ar-cuyo": {
+        "statut": "ok",
+        "qualite": "sensibilite >= 0.90, non degrade",
+        "n_empreintes": 60,
+        "agbd_moyen": 7.42,
+        "agbd_median": 1.68,
+        "agbd_max": 73.56,
+        "date_recente": "2025-02-16",
+        "n_recentes": 60,
+        "agbd_median_recentes": 1.68,
+        "agbd_moyen_recentes": 7.42,
+        "top5_recentes": [
+          {
+            "date": "2025-02-16",
+            "agbd": 1.71
+          },
+          {
+            "date": "2025-02-16",
+            "agbd": 2.18
+          },
+          {
+            "date": "2025-02-16",
+            "agbd": 0.86
+          },
+          {
+            "date": "2025-02-16",
+            "agbd": 1.21
+          },
+          {
+            "date": "2025-02-16",
+            "agbd": 1.11
+          }
+        ]
+      },
+      "ar-misiones": {
+        "statut": "ok",
+        "qualite": "sensibilite >= 0.90, non degrade",
+        "n_empreintes": 60,
+        "agbd_moyen": 19.38,
+        "agbd_median": 6.48,
+        "agbd_max": 115,
+        "date_recente": "2024-12-19",
+        "n_recentes": 25,
+        "agbd_median_recentes": 4.69,
+        "agbd_moyen_recentes": 6.78,
+        "top5_recentes": [
+          {
+            "date": "2024-12-19",
+            "agbd": 3.58
+          },
+          {
+            "date": "2024-12-19",
+            "agbd": 4.69
+          },
+          {
+            "date": "2024-12-19",
+            "agbd": 5.33
+          },
+          {
+            "date": "2024-12-19",
+            "agbd": 4.59
+          },
+          {
+            "date": "2024-12-19",
+            "agbd": 4.41
+          }
+        ]
+      },
+      "ma-atlas": {
+        "statut": "ok",
+        "qualite": "sensibilite >= 0.90, non degrade",
+        "n_empreintes": 60,
+        "agbd_moyen": 7.01,
+        "agbd_median": 3.42,
+        "agbd_max": 72.81,
+        "date_recente": "2025-06-24",
+        "n_recentes": 60,
+        "agbd_median_recentes": 3.42,
+        "agbd_moyen_recentes": 7.01,
+        "top5_recentes": [
+          {
+            "date": "2025-06-24",
+            "agbd": 2.2
+          },
+          {
+            "date": "2025-06-24",
+            "agbd": 3.69
+          },
+          {
+            "date": "2025-06-24",
+            "agbd": 2.94
+          },
+          {
+            "date": "2025-06-24",
+            "agbd": 0.59
+          },
+          {
+            "date": "2025-06-24",
+            "agbd": 4.55
+          }
+        ]
+      }
+    }
+  },
+  "smap": {
+    "produit": "SMAP L4 Global 3-hourly 9 km (SPL4SMGP, NASA SMAP - NSIDC)",
+    "genere": "2026-12-06T14:39:07Z",
+    "unite": "m3/m3 (volume d'eau par volume de sol)",
+    "hubs": {
+      "fr-rhone": {
+        "date": "2026-12-03T21:00",
+        "sm_surface": 0.1525,
+        "sm_rootzone": 0.1903
+      },
+      "ch-leman": {
+        "date": "2026-12-03T21:00",
+        "sm_surface": 0.1242,
+        "sm_rootzone": 0.1723
+      },
+      "it-puglia": {
+        "date": "2026-12-03T21:00",
+        "sm_surface": 0.3682,
+        "sm_rootzone": 0.3319
+      },
+      "es-extremadura": {
+        "date": "2026-12-03T21:00",
+        "sm_surface": 0.2799,
+        "sm_rootzone": 0.1552
+      },
+      "ar-cuyo": {
+        "date": "2026-12-03T21:00",
+        "sm_surface": 0.0324,
+        "sm_rootzone": 0.0179
+      },
+      "ar-misiones": {
+        "date": "2026-12-03T21:00",
+        "sm_surface": 0.0593,
+        "sm_rootzone": 0.0225
+      },
+      "ma-atlas": {
+        "date": "2026-12-03T21:00",
+        "sm_surface": 0.5315,
+        "sm_rootzone": 0.5415
+      }
+    }
+  },
+  "ndvi": {
+    "produit": "NDVI Sentinel-2 L2A (Copernicus Data Space Ecosystem, Statistical API)",
+    "genere": "2026-12-06T14:42:07Z",
+    "intervalle": "P10D",
+    "hubs": {
+      "fr-rhone": {
+        "recent": {
+          "de": "2026-10-27",
+          "a": "2026-11-06",
+          "ndvi": 0.6648
+        },
+        "moyen_periode": 0.607,
+        "n_series": 4
+      },
+      "ch-leman": {
+        "recent": {
+          "de": "2026-10-07",
+          "a": "2026-10-17",
+          "ndvi": 0.3891
+        },
+        "moyen_periode": 0.3386,
+        "n_series": 3
+      },
+      "it-puglia": {
+        "recent": {
+          "de": "2026-10-17",
+          "a": "2026-10-27",
+          "ndvi": 0.2479
+        },
+        "moyen_periode": 0.2257,
+        "n_series": 2
+      },
+      "es-extremadura": {
+        "recent": {
+          "de": "2026-10-27",
+          "a": "2026-11-06",
+          "ndvi": 0.2518
+        },
+        "moyen_periode": 0.2472,
+        "n_series": 4
+      },
+      "ar-cuyo": {
+        "recent": {
+          "de": "2026-11-26",
+          "a": "2026-12-06",
+          "ndvi": 0.2915
+        },
+        "moyen_periode": 0.2281,
+        "n_series": 3
+      },
+      "ar-misiones": {
+        "recent": {
+          "de": "2026-11-06",
+          "a": "2026-11-16",
+          "ndvi": 0.1105
+        },
+        "moyen_periode": 0.0505,
+        "n_series": 3
+      },
+      "ma-atlas": {
+        "recent": {
+          "de": "2026-11-26",
+          "a": "2026-12-06",
+          "ndvi": 0.2722
+        },
+        "moyen_periode": 0.2465,
+        "n_series": 8
+      }
+    }
+  },
+  "run_status": {
+    "run_utc": "2026-12-06T14:42:14Z",
+    "run_id": "47662094634",
+    "conclusion_job": "success",
+    "gedi_smap": "success",
+    "ndvi": "success"
+  }
+}

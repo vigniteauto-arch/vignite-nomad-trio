@@ -1,7 +1,7 @@
 {
-  "date_sourcage": "2026-12-06",
+  "date_sourcage": "2026-12-07",
   "source": "ISRIC SoilGrids 2.0 REST API (rest.isric.org), endpoint /soilgrids/v2.0/properties/query, propriétés phh2o, soc, nitrogen, clay, silt, sand, cec, bdod, cfvo, profondeurs 0-5cm, 5-15cm, 15-30cm, value=mean. Moyenne 0-30 cm pondérée par épaisseur (5/30, 10/30, 15/30), division par d_factor.",
-  "note": "Requêtes du 06/12/2026 (après-midi, live via la trousse de lecture du bac, refus matinal transitoire levé à la seconde tentative du jour) : les 7 hubs répondent au point exact, aucune couche vide, aucune sonde de pixel voisin nécessaire. Valeurs strictement identiques au 05/12/2026 : modèle SoilGrids 2.0 statique confirmé pour le troisième passage consécutif (03/12, 05/12, 06/12), zéro divergence sur 7 hubs x 9 propriétés x 3 profondeurs.",
+  "note": "Requêtes du 07/12/2026 (matin, tâche 08h10) : sourçage live complet en 63 requêtes unitaires (la trousse refusait les requêtes multi-propriétés ce jour), 7 hubs x 9 propriétés x 3 profondeurs, aucune couche vide, aucune sonde de pixel voisin nécessaire. Valeurs strictement identiques aux relevés du 03/12, 05/12 et 06/12/2026 : modèle SoilGrids 2.0 statique confirmé pour le quatrième passage consécutif, zéro divergence sur 7 hubs x 9 propriétés x 3 profondeurs.",
   "hubs": {
     "fr-rhone": {
       "point": [
@@ -63,66 +63,6 @@
         "0-30": 36.7
       }
     },
-    "ch-leman": {
-      "point": [
-        6.73,
-        46.5
-      ],
-      "bdod": {
-        "0-5": 1.11,
-        "5-15": 1.24,
-        "15-30": 1.31,
-        "0-30": 1.25
-      },
-      "cec": {
-        "0-5": 38.9,
-        "5-15": 25.6,
-        "15-30": 19.7,
-        "0-30": 24.87
-      },
-      "cfvo": {
-        "0-5": 11,
-        "5-15": 11.3,
-        "15-30": 10.7,
-        "0-30": 10.95
-      },
-      "clay": {
-        "0-5": 26.7,
-        "5-15": 26.7,
-        "15-30": 27.9,
-        "0-30": 27.3
-      },
-      "nitrogen": {
-        "0-5": 8.96,
-        "5-15": 4.73,
-        "15-30": 2.67,
-        "0-30": 4.41
-      },
-      "phh2o": {
-        "0-5": 6.2,
-        "5-15": 6.3,
-        "15-30": 6.3,
-        "0-30": 6.28
-      },
-      "sand": {
-        "0-5": 36.7,
-        "5-15": 36.6,
-        "15-30": 37.4,
-        "0-30": 37.02
-      },
-      "silt": {
-        "0-5": 36.6,
-        "5-15": 36.7,
-        "15-30": 34.7,
-        "0-30": 35.68
-      },
-      "soc": {
-        "0-5": 116.7,
-        "5-15": 56.6,
-        "15-30": 36.2,
-        "0-30": 56.42
-      }
-    },
     "ma-atlas": {
       "point": [
         -5.55,
@@ -181,6 +121,66 @@
         "5-15": 16.9,
         "15-30": 10.1,
         "0-30": 14.62
+      }
+    },
+    "ch-leman": {
+      "point": [
+        6.73,
+        46.5
+      ],
+      "bdod": {
+        "0-5": 1.11,
+        "5-15": 1.24,
+        "15-30": 1.31,
+        "0-30": 1.25
+      },
+      "cec": {
+        "0-5": 38.9,
+        "5-15": 25.6,
+        "15-30": 19.7,
+        "0-30": 24.87
+      },
+      "cfvo": {
+        "0-5": 11,
+        "5-15": 11.3,
+        "15-30": 10.7,
+        "0-30": 10.95
+      },
+      "clay": {
+        "0-5": 26.7,
+        "5-15": 26.7,
+        "15-30": 27.9,
+        "0-30": 27.3
+      },
+      "nitrogen": {
+        "0-5": 8.96,
+        "5-15": 4.73,
+        "15-30": 2.67,
+        "0-30": 4.41
+      },
+      "phh2o": {
+        "0-5": 6.2,
+        "5-15": 6.3,
+        "15-30": 6.3,
+        "0-30": 6.28
+      },
+      "sand": {
+        "0-5": 36.7,
+        "5-15": 36.6,
+        "15-30": 37.4,
+        "0-30": 37.02
+      },
+      "silt": {
+        "0-5": 36.6,
+        "5-15": 36.7,
+        "15-30": 34.7,
+        "0-30": 35.68
+      },
+      "soc": {
+        "0-5": 116.7,
+        "5-15": 56.6,
+        "15-30": 36.2,
+        "0-30": 56.42
       }
     },
     "it-puglia": {
