@@ -1,6 +1,6 @@
 {
-  "date_sourcage": "2026-12-07",
-  "source": "DONNÉES RÉELLES ERA5 (European Centre for Medium-Range Weather Forecasts Reanalysis v5), agrégations mensuelles, fenêtre 2025-10 à 2026-10, relues le 07/12/2026 depuis le dépôt vigniteauto-arch/vignite-nomad-trio 02-prototypage/world-twin/cache-meteo/agregats-mensuels.json via le connecteur github_nomad_trio_fe46 (contenu inchangé depuis le 03/12/2026, fenêtre 2025-10 à 2026-10, mois d'octobre = moyenne des relevés 2025 et 2026, arrondi au dixième par plancher). Champs par mois : t température moyenne (°C), h humidité moyenne (%), p précipitations (mm), j jours de pluie (convention précipitation >= 0,2 mm).",
+  "date_sourcage": "2026-12-08",
+  "source": "DONNÉES RÉELLES ERA5 (European Centre for Medium-Range Weather Forecasts Reanalysis v5), agrégations mensuelles, fenêtre 2025-10 à 2026-10, relues le 08/12/2026 depuis le dépôt vigniteauto-arch/vignite-nomad-trio 02-prototypage/world-twin/cache-meteo/agregats-mensuels.json via le connecteur github_nomad_trio_fe46 (contenu inchangé depuis le 03/12/2026, fenêtre 2025-10 à 2026-10, mois d'octobre = moyenne des relevés 2025 et 2026, arrondi au dixième par plancher). Champs par mois : t température moyenne (°C), h humidité moyenne (%), p précipitations (mm), j jours de pluie (convention précipitation >= 0,2 mm).",
   "mapping_hubs": {
     "fr-rhone": "vallee-du-rhone",
     "ch-leman": "suisse-leman",
