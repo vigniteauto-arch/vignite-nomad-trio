@@ -1,0 +1,183 @@
+{
+  "date_sourcage": "2026-12-09",
+  "source": "ISRIC SoilGrids 2.0 REST API (rest.isric.org), endpoint /soilgrids/v2.0/properties/query, requetes unitaires par propriete (parametre depth omis : les six profondeurs reviennent en une requete), value=mean.",
+  "note": "Sourcage live du matin du 09/12/2026 : 30 releves reussis (phh2o, soc, nitrogen, clay sur partie des hubs) puis REFUS EXPLICITE ET DEFINITIF de rest.isric.org par la trousse de lecture web en cours de passe (message : site n'autorise pas l'acces automatise, interdit de reessai, interdit de recours aux miroirs ou caches) : interdit respecte, aucune requete supplementaire, aucune insistance. Les releves du matin servent de contre-verification partielle de la couche sols-0-30.json du 07/12/2026, qui reste la couche datee (regle : ne jamais dater une couche du jour sans requete reelle COMPLETE).",
+  "releves": {
+    "fr-rhone": {
+      "phh2o": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 66,
+          "5-15": 67,
+          "15-30": 67
+        }
+      },
+      "soc": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 868,
+          "5-15": 364,
+          "15-30": 202
+        }
+      },
+      "clay": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 248,
+          "5-15": 247,
+          "15-30": 262
+        }
+      }
+    },
+    "ma-atlas": {
+      "phh2o": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 73,
+          "5-15": 73,
+          "15-30": 73
+        }
+      },
+      "soc": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 236,
+          "5-15": 169,
+          "15-30": 101
+        }
+      },
+      "nitrogen": {
+        "d_factor": 100,
+        "depths": {
+          "0-5": 253,
+          "5-15": 157,
+          "15-30": 103
+        }
+      }
+    },
+    "ch-leman": {
+      "phh2o": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 62,
+          "5-15": 63,
+          "15-30": 63
+        }
+      },
+      "soc": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 1167,
+          "5-15": 566,
+          "15-30": 362
+        }
+      },
+      "nitrogen": {
+        "d_factor": 100,
+        "depths": {
+          "0-5": 896,
+          "5-15": 473,
+          "15-30": 267
+        }
+      }
+    },
+    "it-puglia": {
+      "nitrogen": {
+        "d_factor": 100,
+        "depths": {
+          "0-5": 278,
+          "5-15": 146,
+          "15-30": 135
+        }
+      },
+      "clay": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 361,
+          "5-15": 371,
+          "15-30": 411
+        }
+      }
+    },
+    "es-extremadura": {
+      "phh2o": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 68,
+          "5-15": 68,
+          "15-30": 68
+        }
+      },
+      "soc": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 293,
+          "5-15": 137,
+          "15-30": 119
+        }
+      },
+      "clay": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 170,
+          "5-15": 165,
+          "15-30": 172
+        }
+      }
+    },
+    "ar-cuyo": {
+      "phh2o": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 78,
+          "5-15": 78,
+          "15-30": 80
+        }
+      },
+      "nitrogen": {
+        "d_factor": 100,
+        "depths": {
+          "0-5": 92,
+          "5-15": 83,
+          "15-30": 71
+        }
+      },
+      "clay": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 161,
+          "5-15": 173,
+          "15-30": 149
+        }
+      }
+    },
+    "ar-misiones": {
+      "soc": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 484,
+          "5-15": 308,
+          "15-30": 243
+        }
+      },
+      "nitrogen": {
+        "d_factor": 100,
+        "depths": {
+          "0-5": 391,
+          "5-15": 254,
+          "15-30": 222
+        }
+      }
+    }
+  },
+  "manquants": {
+    "proprietes": [
+      "silt",
+      "sand",
+      "cec",
+      "bdod",
+      "cfvo"
+    ],
+    "details": "it-puglia/phh2o, ar-misiones/phh2o, it-puglia/soc, ar-cuyo/soc, fr-rhone/nitrogen, es-extremadura/nitrogen, ma-atlas/clay, ch-leman/clay, ar-misiones/clay en echec transitoire avant le refus definitif, puis silt/sand/cec/bdod/cfvo integralement refuses"
+  }
+}

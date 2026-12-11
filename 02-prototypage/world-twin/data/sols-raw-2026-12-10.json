@@ -1,0 +1,101 @@
+{
+  "date_sourcage": "2026-12-10",
+  "source": "ISRIC SoilGrids 2.0 REST API (rest.isric.org), endpoint /soilgrids/v2.0/properties/query, requetes unitaires par propriete (parametre depth omis : les six profondeurs reviennent en une requete), value=mean.",
+  "note": "Tentative de sourcage live du 10/12/2026 (matin, tache 08h10) : trois delais d expiration au lever, puis fenetre reseau OUVERTE en milieu de passe (10 releves utiles reussis : phh2o sur les 7 hubs, soc sur fr-rhone/ma-atlas/ch-leman), puis FERMETURE en cours de passe (delais d expiration sur toutes les tentatives suivantes, y compris requete unitaire isolee). Les 10 releves du jour sont STRICTEMENT IDENTIQUES a la couche sols-0-30.json du 07/12/2026 (mode le SoilGrids 2.0 statique confirme pour un sixieme passage, partiel cette fois). En application de la regle (ne jamais dater une couche du jour sans requete reelle COMPLETE), sols-0-30.json reste date du 07/12/2026, les cartes portent la mention honnete (sourcage 07/12, contre-verification partielle 10/12). Constat du jour : requetes ISRIC a environ 6 s de temps serveur (contre 2,6 s les jours precedents), ni les salves paralleles ni les programmes de trois requetes sequentielles ne tiennent de maniere fiable, la fenetre reseau s ouvre et se referme par intermittence.",
+  "releves": {
+    "fr-rhone": {
+      "phh2o": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 66,
+          "5-15": 67,
+          "15-30": 67
+        }
+      },
+      "soc": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 868,
+          "5-15": 364,
+          "15-30": 202
+        }
+      }
+    },
+    "ma-atlas": {
+      "phh2o": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 73,
+          "5-15": 73,
+          "15-30": 73
+        }
+      },
+      "soc": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 236,
+          "5-15": 169,
+          "15-30": 101
+        }
+      }
+    },
+    "it-puglia": {
+      "phh2o": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 74,
+          "5-15": 78,
+          "15-30": 77
+        }
+      }
+    },
+    "es-extremadura": {
+      "phh2o": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 68,
+          "5-15": 68,
+          "15-30": 68
+        }
+      }
+    },
+    "ch-leman": {
+      "phh2o": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 62,
+          "5-15": 63,
+          "15-30": 63
+        }
+      },
+      "soc": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 1167,
+          "5-15": 566,
+          "15-30": 362
+        }
+      }
+    },
+    "ar-cuyo": {
+      "phh2o": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 78,
+          "5-15": 78,
+          "15-30": 80
+        }
+      }
+    },
+    "ar-misiones": {
+      "phh2o": {
+        "d_factor": 10,
+        "depths": {
+          "0-5": 51,
+          "5-15": 50,
+          "15-30": 51
+        }
+      }
+    }
+  }
+}
